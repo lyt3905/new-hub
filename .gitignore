@@ -1,0 +1,4 @@
+# 本文件由 build_hub.py 自动写入，请不要手工编辑
+_preview*.html
+_*.png
+_*.tmp
