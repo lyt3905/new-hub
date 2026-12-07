@@ -375,7 +375,236 @@ footer a{color:var(--ink2)}
   .hubbar a.hb-last{margin-left:0}
 }
 
+/* ===== 两侧悬浮导航：左日期栏 / 右菜单（rails.py 生成，勿手改）===== */
+.rl-l,.rl-r{position:fixed;z-index:40}
+.rl-l{left:max(10px,calc((100vw - 1180px)/2 - 184px));top:50%;transform:translateY(-50%);
+  width:176px;max-height:74vh;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 6px 22px rgba(20,30,50,.08);overflow:hidden}
+.rl-lhead{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 8px 6px;
+  border-bottom:1px solid var(--line)}
+.rl-lhead a,.rl-lhead .rl-stp{display:inline-flex;align-items:center;gap:3px;
+  border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:12px;
+  color:var(--ink2);background:var(--bg);white-space:nowrap;cursor:pointer}
+.rl-lhead a:hover{border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft);text-decoration:none}
+.rl-lhead .rl-stp.off{opacity:.4;cursor:not-allowed}
+.rl-lhead .rl-pos{margin-left:auto;font-size:10.5px;color:var(--ink3);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.rl-switch{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:4px 9px 4px;
+  border-bottom:1px dashed var(--line)}
+.rl-only{display:flex;align-items:center;gap:5px;border:0;background:transparent;
+  font:inherit;font-size:11.5px;color:var(--ink3);cursor:pointer;padding:2px 0;
+  white-space:nowrap}
+.rl-only i{flex:0 0 24px;width:24px;height:13px;border-radius:99px;background:#d5dae3;
+  position:relative;transition:.15s}
+.rl-only i::after{content:'';position:absolute;left:1.5px;top:1.5px;width:10px;height:10px;
+  border-radius:50%;background:#fff;transition:.15s}
+body.rl-only-data .rl-only i{background:var(--accent)}
+body.rl-only-data .rl-only i::after{transform:translateX(11px)}
+body.rl-only-data .rl-only{color:var(--ink2)}
+.rl-body{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;
+  overscroll-behavior:contain;padding:3px 0 5px;
+  scrollbar-width:thin;scrollbar-color:#cfd6e2 transparent}
+.rl-body::-webkit-scrollbar{width:6px}
+.rl-body::-webkit-scrollbar-thumb{background:#d5dbe5;border-radius:3px}
+.rl-m{display:flex;align-items:center;gap:4px;padding:5px 9px 3px;font-size:11px;
+  color:var(--ink3);cursor:pointer;position:sticky;top:0;background:var(--card);
+  z-index:1;user-select:none;white-space:nowrap;overflow:hidden;
+  box-shadow:0 1px 0 var(--line)}
+.rl-m .rl-my{opacity:.7}
+.rl-m .rl-mm{font-weight:600;color:var(--ink2)}
+.rl-m .rl-cnt{margin-left:auto;opacity:.7;font-size:10.5px}
+.rl-m .rl-arrow{font-size:9px;opacity:.55;transition:.15s}
+.rl-grp.col .rl-arrow{transform:rotate(-90deg)}
+.rl-grp.col .rl-gi{display:none}
+.rl-d{display:flex;align-items:center;gap:5px;padding:4px 9px 4px 11px;
+  font-size:12.5px;color:var(--ink2);border-left:2px solid transparent;white-space:nowrap}
+.rl-d:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.rl-d .rl-dt{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.2px}
+.rl-d .rl-dw{font-size:11px;color:var(--ink3)}
+.rl-d .rl-dc{margin-left:auto;font-size:10.5px;color:var(--ink3);
+  font-variant-numeric:tabular-nums}
+.rl-d.on{background:var(--accent);color:#fff;border-left-color:#1b4fc0}
+.rl-d.on .rl-dw,.rl-d.on .rl-dc{color:#dbe7ff}
+.rl-d.zero{opacity:.55}
+body.rl-only-data .rl-d.zero{display:none}
+body.rl-only-data .rl-grp.allzero{display:none}
+.rl-lfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 9px 7px;
+  border-top:1px solid var(--line);font-size:11.5px}
+.rl-lfoot a{color:var(--ink2)}
+.rl-lfoot a:hover{color:var(--accent)}
+/* 右菜单：默认只露图标，悬停才展开文字 */
+.rl-r{right:max(10px,calc((100vw - 1180px)/2 - 66px));top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rl-rbtn{position:relative;display:flex;align-items:center;width:46px;max-width:46px;
+  height:42px;border:1px solid var(--line);border-radius:11px;background:var(--card);
+  color:var(--ink2);overflow:hidden;cursor:pointer;font:inherit;text-decoration:none;
+  transition:max-width .18s ease,box-shadow .18s,border-color .15s,color .15s}
+.rl-rbtn:hover{max-width:210px;border-color:var(--accent);color:var(--accent);
+  box-shadow:0 4px 14px rgba(20,30,50,.12);text-decoration:none}
+.rl-ri{flex:0 0 44px;text-align:center;font-size:16px;line-height:1}
+.rl-rt{font-size:12.5px;white-space:nowrap;padding-right:12px;opacity:0;
+  transition:opacity .12s .04s}
+.rl-rbtn:hover .rl-rt{opacity:1}
+.rl-rbtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rl-top::after{content:'';position:absolute;left:7px;right:7px;bottom:4px;height:2px;
+  border-radius:2px;background:var(--accent);transform-origin:left center;
+  transform:scaleX(var(--p,0));opacity:.85}
+/* 1400–1559：左栏收成数字条，悬停展开 */
+@media(min-width:1400px) and (max-width:1559px){
+  .rl-l{width:52px;left:max(8px,calc((100vw - 1180px)/2 - 62px))}
+  .rl-l .rl-dw,.rl-l .rl-dc,.rl-l .rl-my,.rl-l .rl-cnt,.rl-l .rl-arrow,
+  .rl-l .rl-only span,.rl-l .rl-lfoot{display:none}
+  .rl-l .rl-d{justify-content:center;padding:4px 2px;gap:0}
+  .rl-l .rl-d .rl-dt{font-size:11.5px}
+  .rl-l .rl-m{justify-content:center;padding:5px 0 3px;gap:0}
+  /* 收起态不需要吸顶月份：吸顶头被下一个月顶掉时会露出半行被裁的字，很难看 */
+  .rl-l .rl-m{position:static;box-shadow:none}
+  .rl-l .rl-m .rl-mm{font-size:10.5px}
+  .rl-l .rl-lhead{justify-content:center;flex-wrap:nowrap;gap:2px;padding:6px 2px}
+  .rl-l .rl-lhead a,.rl-l .rl-lhead .rl-stp{padding:1px 3px;font-size:11px}
+  .rl-l .rl-lhead .rl-pos{display:none}
+  .rl-l .rl-switch{justify-content:center;padding:5px 0;overflow:hidden}
+  .rl-l .rl-only{padding:0;justify-content:center}
+  .rl-l .rl-only i{flex:0 0 20px;width:20px;height:11px}
+  .rl-l .rl-only i::after{width:8px;height:8px;left:1.5px;top:1.5px}
+  body.rl-only-data .rl-l .rl-only i::after{transform:translateX(9px)}
+  .rl-l:hover{width:176px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+  .rl-l:hover .rl-dw,.rl-l:hover .rl-dc,.rl-l:hover .rl-my,.rl-l:hover .rl-cnt,
+  .rl-l:hover .rl-arrow,.rl-l:hover .rl-only span,.rl-l:hover .rl-lfoot{display:inline-flex}
+  .rl-l:hover .rl-lhead{justify-content:flex-start}
+  .rl-l:hover .rl-lhead .rl-pos{display:inline}
+  .rl-l:hover .rl-switch{justify-content:flex-start;padding:4px 9px}
+  .rl-l:hover .rl-m .rl-mm{font-size:11px}
+  .rl-l:hover .rl-d{justify-content:flex-start;padding:4px 9px 4px 11px;gap:5px}
+  .rl-l:hover .rl-m{justify-content:flex-start;padding:5px 9px 3px;gap:4px}
+}
+/* <1400：两侧收起，右下角圆形按钮展开菜单 */
+.rl-fab{display:none;position:fixed;right:14px;bottom:16px;z-index:41;width:48px;height:48px;
+  border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  align-items:center;justify-content:center;font-size:17px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(20,30,50,.16);padding:0}
+@media(max-width:1399px){
+  .rl-l{display:none}
+  .rl-r{display:none}
+  .rl-fab{display:flex}
+  body.rl-open .rl-r{display:flex;right:14px;bottom:76px;top:auto;transform:none;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px;
+    box-shadow:0 12px 34px rgba(20,30,50,.2)}
+  body.rl-open .rl-r .rl-rbtn{width:auto;max-width:230px}
+  body.rl-open .rl-r .rl-rt{opacity:1}
+}
+@media print{.rl-l,.rl-r,.rl-fab{display:none!important}}
+
 </style></head><body>
+<span data-rl-meta data-rl-scope="hub" data-rl-only="1" hidden></span><nav class="rl-r" aria-label="页面菜单"><button class="rl-rbtn rl-top" id="rl-top" type="button" title="回到顶部"><span class="rl-ri">↑</span><span class="rl-rt">回到顶部</span></button><a class="rl-rbtn" href="index.html" title="最新一期"><span class="rl-ri">新</span><span class="rl-rt">最新一期</span></a><a class="rl-rbtn" href="https://lyt3905.github.io/figure-intel/schedule.html" title="预售出货表"><span class="rl-ri">表</span><span class="rl-rt">预售出货表</span></a><a class="rl-rbtn" href="https://lyt3905.github.io/figure-intel/" title="手办情报站"><span class="rl-ri">手↗</span><span class="rl-rt">手办情报站</span></a><a class="rl-rbtn" href="https://lyt3905.github.io/aliexpress-scan-intel/" title="速卖通情报站"><span class="rl-ri">速↗</span><span class="rl-rt">速卖通情报站</span></a></nav><button class="rl-fab" id="rl-fab" type="button" aria-label="打开菜单" title="菜单">☰</button><script>
+/* 两侧悬浮导航：日期栏折叠 / 只看有数据 / 当前期居中 / 右菜单滚动高亮 / 移动端展开 */
+(function(){
+  var L = document.querySelector('.rl-l');
+  var R = document.querySelector('.rl-r');
+  var F = document.getElementById('rl-fab');
+  var body = document.body;
+  var meta = document.querySelector('[data-rl-meta]') || L || body;
+  var scope = meta.getAttribute('data-rl-scope') || 'page';
+  var KEY = 'rl-only-' + scope;
+
+  /* ---- 只看有数据的日期（默认开，状态记在 localStorage） */
+  function paintOnly(on){
+    body.classList.toggle('rl-only-data', !!on);
+    var b = document.getElementById('rl-only');
+    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var init = (saved === null || saved === undefined)
+    ? meta.getAttribute('data-rl-only') !== '0'
+    : saved === '1';
+  paintOnly(init);
+  var ob = document.getElementById('rl-only');
+  if (ob) ob.addEventListener('click', function(){
+    var on = !body.classList.contains('rl-only-data');
+    paintOnly(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
+
+  /* ---- 当前期滚到栏中间 */
+  var lb = L && L.querySelector('.rl-body');
+  var act = L && L.querySelector('.rl-d.on');
+  if (lb && act) {
+    lb.scrollTop = act.offsetTop - lb.clientHeight / 2 + act.offsetHeight / 2;
+  }
+
+  /* ---- 月份折叠 */
+  if (L) {
+    Array.prototype.forEach.call(L.querySelectorAll('.rl-m'), function(m){
+      m.addEventListener('click', function(){
+        var g = m.parentNode;
+        if (g) g.classList.toggle('col');
+      });
+    });
+  }
+
+  /* ---- 右菜单：回顶 / 分组滚动 / 视图切换 / 滚动高亮 */
+  var btns = R ? Array.prototype.slice.call(R.querySelectorAll('.rl-rbtn')) : [];
+  var topBtn = document.getElementById('rl-top');
+  if (topBtn) topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  btns.forEach(function(b){
+    var sel = b.getAttribute('data-sel');
+    if (!sel) return;
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var view = b.getAttribute('data-view');
+      if (view) {
+        var vb = document.querySelector('.view[data-view="' + view + '"]');
+        if (vb && !vb.classList.contains('on')) vb.click();
+      }
+      var t = document.querySelector(sel);
+      if (t) {
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        /* 顶栏是 sticky，落点补一点上边距，免得标题被压住 */
+        setTimeout(function(){
+          window.scrollBy({ top: -74, behavior: 'instant' in window ? 'instant' : 'auto' });
+        }, 320);
+      }
+    });
+  });
+  var links = btns.filter(function(b){ return b.getAttribute('data-sel'); });
+  function spy(){
+    var y = window.pageYOffset + 120, hit = null;
+    links.forEach(function(b){
+      var t = document.querySelector(b.getAttribute('data-sel'));
+      if (t && t.offsetTop <= y) hit = b;
+    });
+    links.forEach(function(b){ b.classList.toggle('on', b === hit); });
+    if (topBtn) {
+      var h = document.documentElement;
+      var max = (h.scrollHeight - window.innerHeight) || 1;
+      topBtn.style.setProperty('--p', Math.min(1, Math.max(0, window.pageYOffset / max)).toFixed(3));
+    }
+  }
+  var tick = false;
+  window.addEventListener('scroll', function(){
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function(){ spy(); tick = false; });
+  }, { passive: true });
+  spy();
+
+  /* ---- 移动端：圆形按钮展开菜单 */
+  if (F) F.addEventListener('click', function(){
+    body.classList.toggle('rl-open');
+  });
+  document.addEventListener('click', function(e){
+    if (!body.classList.contains('rl-open')) return;
+    if (R && R.contains(e.target)) return;
+    if (F && F.contains(e.target)) return;
+    body.classList.remove('rl-open');
+  });
+})();
+</script>
 <div class="hubbar"><span class="hb-t">每日情报汇总</span><span class="hb-d">历史归档</span>
 <a class="hb-last" href="index.html">回到最新一期 →</a></div>
 <div class="arc">
