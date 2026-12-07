@@ -3,85 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日情报汇总 · 2026-09-30</title>
+<title>每日情报汇总 · 2026-09-30 · 微博新品 + 速卖通新品</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--line:#e4e7ec;--ink:#16181d;--ink2:#5a6472;
---ink3:#8b95a3;--accent:#2f6fed;--accent-soft:#eaf1fe;--ok:#1a7a45;--ok-bg:#e6f3ea;
---warn:#8a5a00;--warn-bg:#fdf3e2}
+
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e4e7ec; --ink:#16181d; --ink2:#5a6472;
+  --ink3:#8b95a3; --accent:#2f6fed; --accent-soft:#eaf1fe;
+  --high:#c5221f; --high-bg:#fdeceb; --mid:#1558c0; --mid-bg:#e8f0fe;
+  --low:#5f6b7a; --low-bg:#eef0f3;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",
+       "PingFang SC","Hiragino Sans GB",sans-serif;
+}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.bar{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#1f2430;color:#fff;
-font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar b{font-weight:600}
-.bar .dim{opacity:.72}
-.bar a{color:#9ecbff;text-decoration:none;margin-left:auto}
-.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
-.top .inner{padding:14px 0 12px}
-.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-h1{margin:0;font-size:21px;letter-spacing:.2px}
-h1 .h1d{font-size:13.5px;color:var(--ink3);font-weight:400;margin-left:8px}
+
+/* 顶栏 */
+/* 顶栏：下滚收起（正文零遮挡）、上滚立刻回来 —— 与总览页同一套手势 */
+.top{background:var(--card);border-bottom:1px solid var(--line);
+     position:sticky;top:0;z-index:9;transition:transform .22s ease}
+.top.hide{transform:translateY(-100%)}
+.top .inner{padding:12px 0 10px}
+h1{margin:0 0 6px;font-size:22px;letter-spacing:.2px}
+/* 行 1：标题 + 来源说明 + 未读胶囊 + 核心数字，压成一行 */
+.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px}
+.toprow h1{margin:0;font-size:19px;letter-spacing:.2px;white-space:nowrap}
+.toprow h1 .h1d{font-size:13.5px;color:var(--ink3);font-weight:400}
 .sp{flex:1 1 auto}
-.stat{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:12.5px;color:var(--ink3)}
-.stat b{color:var(--ink2);font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;
-background:var(--accent-soft);border:1px solid #c9d8f5;color:#1b4bb8;font-size:12px;font-weight:600}
-.pill.ok{background:var(--ok-bg);border-color:#c3e2cd;color:var(--ok)}
-.pill.warn{background:var(--warn-bg);border-color:#eed9b0;color:var(--warn)}
-main{padding:22px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
-display:flex;flex-direction:column;gap:12px}
-.card h2{margin:0;font-size:16.5px;display:flex;align-items:center;gap:9px}
-.card h2 .sub{font-size:12px;color:var(--ink3);font-weight:400}
-.big{display:flex;align-items:baseline;gap:8px}
-.big .n{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
-.big .u{font-size:13px;color:var(--ink3)}
-.kv{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:12.5px}
-.kv span{background:#f2f4f7;border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--ink2)}
-.kv span b{color:var(--ink);font-weight:600}
-.kv span.hot{background:var(--accent-soft);border-color:#c9d8f5;color:#1b4bb8}
-.note{font-size:12.5px;color:var(--ink3);line-height:1.55}
-.thumbs{display:flex;gap:8px;overflow:hidden}
-.thumbs img{width:74px;height:74px;object-fit:cover;border-radius:9px;border:1px solid var(--line);
-background:#f2f4f7;display:block}
-.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:4px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
-border:1px solid #c9d8f5;background:var(--accent-soft);color:#1b4bb8;font-size:13px;font-weight:600}
-.btn:hover{background:#dfeafd;text-decoration:none}
-.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink2);font-weight:500}
-.empty{font-size:13px;color:var(--ink3);background:#f8f9fb;border:1px dashed var(--line);
-border-radius:10px;padding:14px}
-.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px}
-.sec h2{margin:0;font-size:15px}
-.sec .h{font-size:12.5px;color:var(--ink3)}
-.sec .r{margin-left:auto;font-size:12px;color:var(--ink3)}
-.dayfoot{display:flex;align-items:center;gap:12px;margin:24px 0 8px;font-size:13px;color:var(--ink3)}
-.dayfoot a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
-footer{padding:26px 0 34px;color:var(--ink3);font-size:12.5px;text-align:center}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.thumbs img{width:62px;height:62px}}
+.sub{color:var(--ink3);font-size:12.5px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+.stat{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;
+  margin:0;font-size:12.5px;color:var(--ink3)}
+.stat span{color:var(--ink2)}
+.stat span b{color:var(--ink2);font-weight:600}
+.stat .un-pill{background:#eaf1fe;border:1px solid #c9d8f5;color:#2f6fed;
+  border-radius:999px;padding:3px 11px}
+.stat .un-pill b{color:#2f6fed}
+/* 行 2：时间线 + 搜索 + 视图切换，同一排；窄屏自动换行 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+
+/* 日期时间线：读完一天直接翻到前一天 / 后一天（翻页按钮 + 下拉任选日期，同一排） */
+.daynav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  flex:0 1 auto;min-width:0}
+.dn-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);border-radius:8px;padding:4px 10px;
+  font-size:12.5px;white-space:nowrap;cursor:pointer;transition:.12s}
+.dn-btn:hover{border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft);text-decoration:none}
+.dn-btn .dn-ar{font-size:14px;line-height:1;opacity:.75}
+.dn-btn .dn-w{color:var(--ink3);font-size:11.5px}
+.dn-btn.off{opacity:.45;cursor:not-allowed;background:var(--bg)}
+.dn-btn.off:hover{border-color:var(--line);color:var(--ink2);background:var(--bg)}
+.dn-sel{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:8px;padding:4px 8px;font-size:12.5px;font-family:inherit;
+  cursor:pointer;max-width:200px}
+.dn-sel:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.dn-pos{font-size:12px;color:var(--ink3);white-space:nowrap}
+.dn-idx{font-size:12.5px;white-space:nowrap}
+.dn-hint{font-size:11.5px;color:var(--ink3);white-space:nowrap;opacity:.85}
+/* 页脚翻页条：长页面读完在底部，就地翻到相邻一期 */
+.dayfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:9px;margin:14px 0 0;padding:18px 0 6px;border-top:1px solid var(--line)}
+.dayfoot .df-t{font-size:12.5px;color:var(--ink3)}
+.dayfoot .dn-btn{padding:7px 15px;font-size:13px}
+.dn-btn.dn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.dn-btn.dn-primary:hover{background:#2560d8;border-color:#2560d8;color:#fff}
+
+/* 控件 */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  flex:1 1 300px;margin-top:0;padding-bottom:0}
+#q{flex:1 1 180px;min-width:150px;padding:7px 12px;border:1px solid var(--line);
+  border-radius:8px;font-size:13.5px;font-family:inherit;background:var(--bg)}
+#q:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);
+  background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;
+  font-family:inherit;transition:.12s}
+.chip:hover{border-color:#c9d2de;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--ink3);font-size:12.5px;margin-left:auto;white-space:nowrap}
+/* 分类 / 相关度筛选条：只在「全部情报」视图出现，不占默认视图的高度 */
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.view-new .filterbar{display:none}
+
+/* 视图切换：新品清单 / 全部情报 */
+.view-new .group-all{display:none}
+.views{display:flex;gap:4px;margin-top:0;background:var(--bg);
+  border:1px solid var(--line);border-radius:11px;padding:4px;width:fit-content}
+.view{border:0;background:transparent;color:var(--ink2);font-family:inherit;
+  font-size:13.5px;font-weight:600;padding:7px 16px;border-radius:8px;
+  cursor:pointer;transition:.15s;white-space:nowrap}
+.view:hover{color:var(--ink)}
+.view.on{background:var(--card);color:var(--accent);
+  box-shadow:0 1px 4px rgba(20,30,50,.1)}
+.view b{font-weight:700}
+.view .vh{font-weight:400;opacity:.62;font-size:12px;margin-left:3px}
+
+/* 新品清单：同一款产品的多条报道 */
+.reports{margin:0;font-size:12.5px;color:var(--ink2);background:var(--bg);
+  border:1px dashed var(--line);border-radius:8px;padding:7px 10px;
+  display:flex;flex-wrap:wrap;gap:6px 12px}
+.reports span{display:inline-flex;align-items:center;gap:4px}
+.reports .k{color:var(--ink3);font-size:12px}
+.kinds{display:inline-flex;gap:4px}
+.kinds em{font-style:normal;font-size:11.5px;color:var(--ink3);
+  background:var(--bg);border:1px solid var(--line);border-radius:5px;
+  padding:1px 6px}
+
+/* 纯新品清单：脱离情报分类的单列编号列表 */
+.newlist{display:flex;flex-direction:column;gap:11px}
+.newlist .card{position:relative;padding-left:52px}
+.newlist .idx{position:absolute;left:15px;top:15px;width:24px;height:24px;
+  border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;line-height:1}
+.rank{display:inline-flex;align-items:center;gap:5px;font-size:12px;
+  font-weight:600;border-radius:6px;padding:2px 9px;letter-spacing:.2px}
+.rank-1{background:#e3f5ea;color:#1a7a45}
+.rank-2{background:#fdf3dc;color:#8a6412}
+.rank-3{background:#ede7fd;color:#5b3ec8}
+.rank-4{background:#eef0f3;color:#5f6b7a}
+.newhead{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.newhead h2{margin:0;font-size:15px;font-weight:650;letter-spacing:.2px}
+.newhead .nh{color:var(--ink3);font-size:12.5px;font-weight:400}
+.newhead .gbar{margin-left:auto;height:3px;width:38px;border-radius:2px;
+  background:#e9edf3}
+
+/* 卡片 */
+main{padding:20px 0 60px}
+.group{margin-bottom:26px}
+.group h2{display:flex;align-items:center;gap:9px;margin:0 0 13px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);font-size:15px;
+  font-weight:650;letter-spacing:.2px}
+.group h2 .gn{color:var(--ink3);font-size:12.5px;font-weight:400}
+.group h2 .gbar{margin-left:auto;height:3px;width:38px;border-radius:2px;
+  background:#e9edf3}
+.group.off{display:none}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 17px 15px;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:#cfd8e5;box-shadow:0 2px 10px rgba(20,30,50,.06)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:20px;
+  align-items:start}
+.main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.side{display:flex;flex-direction:column;gap:10px;align-items:stretch;
+  border-left:1px solid var(--line);padding-left:17px;min-width:0}
+.side .src{align-self:flex-start}
+.side .tags{align-self:flex-start}
+.head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:6px;font-weight:600;
+  letter-spacing:.2px}
+.t-new{background:#ede7fd;color:#5b3ec8}
+.t-open{background:#e3f5ea;color:#1a7a45}
+.t-sale{background:#fdeee2;color:#a8541a}
+.t-reprint{background:#e6f1f7;color:#1a6285}
+.t-delay{background:#fdeceb;color:#b3261e}
+.t-event{background:#fdf3dc;color:#8a6412}
+.t-review{background:#eaeaf0;color:#4d5364}
+.t-promo{background:#fce8f3;color:#a1336e}
+.t-other{background:#eef0f3;color:#5f6b7a}
+.rel{font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+.r-high{background:var(--high-bg);color:var(--high)}
+.r-mid{background:var(--mid-bg);color:var(--mid)}
+.r-low{background:var(--low-bg);color:var(--low)}
+.time{margin-left:auto;color:var(--ink3);font-size:12px;white-space:nowrap}
+.card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:650}
+.card h3 .brand{color:var(--ink)}
+.card h3 .line{color:var(--ink2);font-weight:500;font-size:13.5px}
+/* 标题本身即链接：点标题也能跳原博 */
+.card h3 a{color:inherit;text-decoration:none;cursor:pointer}
+.card h3 a:hover{color:var(--accent);text-decoration:underline;
+  text-underline-offset:3px}
+.card h3 a:focus-visible{outline:2px solid var(--accent-soft);
+  border-radius:3px}
+.sum{margin:0;color:var(--ink2);font-size:13.5px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:1px 0 0}
+.facts i{font-style:normal;background:var(--bg);border:1px solid var(--line);
+  border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--ink2)}
+.facts i b{color:var(--ink);font-weight:600;margin-right:3px}
+.why{background:#fbfaf4;border-left:3px solid #e0c98a;border-radius:4px;
+  padding:7px 10px;font-size:12.5px;color:#6b5a24}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:13px;
+  font-weight:600;background:var(--accent-soft);border-radius:8px;
+  padding:6px 12px}
+.src:hover{background:#dce8fd;text-decoration:none}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags em{font-style:normal;font-size:11.5px;color:var(--ink3)}
+
+/* 缩略图（右栏顶部，方案 A）：点击放大预览 */
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.thumb{position:relative;width:74px;height:74px;padding:0;flex:0 0 auto;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  background:var(--bg);cursor:zoom-in;display:block;font:inherit;
+  transition:border-color .15s,box-shadow .15s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .28s ease}
+.thumb:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(20,30,50,.12)}
+.thumb:hover img{transform:scale(1.07)}
+.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb .more{position:absolute;right:3px;bottom:3px;background:rgba(12,15,20,.74);
+  color:#fff;font-size:11px;font-weight:600;line-height:1.45;
+  padding:0 6px;border-radius:999px;pointer-events:none}
+.thumb.tre{box-shadow:inset 0 0 0 2px #f0d9a0}
+.thumb.tre::after{content:"转";position:absolute;left:3px;top:3px;
+  background:rgba(180,140,30,.88);color:#fff;font-size:10px;
+  padding:0 5px;border-radius:5px;line-height:1.5}
+
+/* 放大预览（lightbox） */
+.lb{position:fixed;inset:0;z-index:100;display:none;
+  background:rgba(10,13,18,.93);-webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);flex-direction:column;align-items:center;
+  justify-content:center;padding:56px 76px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 172px);object-fit:contain;
+  border-radius:6px;background:#101318;box-shadow:0 12px 44px rgba(0,0,0,.5)}
+.lb .cap{color:#e9edf4;font-size:13.5px;margin-top:14px;text-align:center;
+  max-width:min(90vw,900px);line-height:1.6}
+.lb .cap a{color:#9dc0ff}
+.lb .cap .k{color:#98a2b3;font-size:12.5px}
+.lb-btn{border:0;cursor:pointer;font-family:inherit;color:#fff;
+  background:rgba(255,255,255,.12);border-radius:10px;transition:.15s}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-btn:disabled{opacity:.22;cursor:default}
+.lb-close{position:absolute;top:18px;right:22px;width:40px;height:40px;
+  font-size:22px;line-height:1;border-radius:50%}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:70px;
+  font-size:24px;line-height:1}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-hint{color:#ffd9a8;font-size:13.5px;text-align:center;line-height:1.75;
+  max-width:560px;padding:26px 18px;background:rgba(255,255,255,.06);
+  border-radius:10px}
+.lb-hint code{background:rgba(255,255,255,.14);padding:1px 6px;border-radius:4px;
+  font-size:12.5px}
+.lb-idx{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:#aab3c2;font-size:12.5px;letter-spacing:.4px}
+.lb-ori{position:absolute;bottom:18px;right:22px;color:#9dc0ff;font-size:12.5px}
+body.lb-lock{overflow:hidden}
+
+@media(max-width:860px){
+  .lb{padding:52px 12px 60px}
+  .lb-nav{width:38px;height:56px;font-size:20px}
+  .lb-prev{left:6px}.lb-next{right:6px}
+  .lb .cap{font-size:12.5px}
+}
+.empty{text-align:center;color:var(--ink3);padding:60px 0;font-size:14px}
+.legend{margin:18px 0 10px;color:var(--ink3);font-size:12.5px}
+@media(max-width:860px){
+  .body{grid-template-columns:1fr;gap:0}
+  .side{border-left:0;border-top:1px solid var(--line);padding-left:0;
+    padding-top:11px;margin-top:11px;flex-direction:row;flex-wrap:wrap;
+    align-items:center;gap:9px;width:100%}
+  .side .facts{flex:1 1 100%}
+  .side .thumbs{flex:1 1 100%}
+  .toprow .sp{display:none}
+  .stat{flex:1 1 100%}
+  .toolbar{gap:8px}
+  .controls{flex:1 1 100%}
+  .views{width:100%}
+  .view{flex:1;text-align:center}
+}
+@media(max-width:640px){
+  h1{font-size:19px}
+  .count{margin-left:0;width:100%}
+  .card{padding:13px 14px 14px}
+  .toprow h1{font-size:17px}
+  .sub{max-width:100%}
+  .dn-sel{max-width:130px}
+}
+/* 未读 / 已读：本日新出现的条目读到即自动标记已读 */
+.unreadbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  margin:0 0 16px;padding:10px 13px;border-radius:11px;
+  border:1px solid #cfdffb;background:linear-gradient(180deg,#f4f8ff,#edf3ff)}
+.unreadbar.done{border-color:#cfe9d8;background:linear-gradient(180deg,#f3fbf6,#ecf8f1)}
+.unreadbar .ub-t{font-size:13.5px;color:var(--ink2)}
+.unreadbar .ub-t b{font-size:15.5px;color:var(--accent);font-weight:700}
+.unreadbar.done .ub-t b{color:#1a7a45}
+.unreadbar .sp{flex:1 1 auto}
+.unreadbar .ub-hint{flex:1 1 100%;font-size:12px;color:var(--ink3);
+  margin-top:-1px;line-height:1.5}
+.ubtn{border:1px solid #c3d6f8;background:#fff;color:var(--accent);
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-family:inherit;
+  font-weight:600;cursor:pointer;transition:.12s;white-space:nowrap}
+.ubtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ubtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ubtn.ghost{color:var(--ink2);border-color:var(--line);font-weight:400}
+.ubtn.ghost:hover{color:var(--ink);border-color:#c9d2de;background:#fff}
+/* 未读徽章：出现在卡片头部行首，读到后由 JS 换成绿色「✓ 已读」 */
+.nbadge{font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:2px 9px;
+  border-radius:6px;background:var(--accent);color:#fff}
+.nbadge.read{background:#e6f3ea;color:#1a7a45;font-weight:600}
+.card.read{box-shadow:inset 3px 0 0 0 #cfe9d8}
+.card.read:hover{box-shadow:inset 3px 0 0 0 #cfe9d8,0 2px 10px rgba(20,30,50,.06)}
+#probe{display:none}
+@media(max-width:640px){
+  .unreadbar .ub-t{flex:1 1 100%}
+  .unreadbar .sp{display:none}
+  .ubtn{flex:1 1 auto;text-align:center}
+  /* 窄屏：星期与键盘提示先让位，保证上一期 / 下一期两个按钮不换行 */
+  .dn-btn .dn-w{display:none}
+  .dn-hint{display:none}
+  .dn-idx{margin-left:0}
+  .dn-pos{display:none}
+}
+/* 价格 / 时间标记：一眼看出哪些条目带可下单信息 */
+.flag{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;
+      padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;
+      max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.f-price{background:#fff4e5;color:#a85700;border:1px solid #ffd8a8}
+.f-pre{background:#eaf6ee;color:#1a7f45;border:1px solid #b7e4c7}
+.f-date{background:#eef2ff;color:#3b4fbf;border:1px solid #c9d4ff}
+@media print{
+  .flag{border-color:#ccc}
+  .unreadbar{display:none}
+  .daynav{display:none}
+  .dayfoot{display:none}
+  .top{position:static;transform:none}
+  .controls{display:none}
+  body{background:#fff}.card{break-inside:avoid;box-shadow:none}
+}
+
+
+/* ---- new-hub 补充：分组标题、空态、页脚、归档页 ---- */
+.group{margin-bottom:26px}
+.hubbar{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#1f2430;
+  color:#fff;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+.hubbar .hb-t{font-weight:600}
+.hubbar .hb-d{opacity:.72}
+.hubbar .hb-i{opacity:.55}
+.hubbar a{color:#9ecbff;text-decoration:none}
+.hubbar a.hb-last{margin-left:auto}
+.hubbar a+a{margin-left:14px}
+.stat .un-pill{background:#eaf1fe;border:1px solid #c9d8f5;color:#2f6fed;
+  border-radius:999px;padding:3px 11px}
+.stat .un-pill b{color:#2f6fed}
+.ghint{font-size:12.5px;color:var(--ink3);margin:-4px 0 12px;line-height:1.6}
+.ghint b{color:var(--ink2);font-weight:600}
+.card .sum{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card .sum.long{cursor:pointer}
+.card .sum.long.open{-webkit-line-clamp:unset;display:block}
+.tag-more{font-style:normal;font-size:11.5px;color:var(--ink3)}
+footer{padding:22px 0 40px;color:var(--ink3);font-size:12.5px;text-align:center;
+  line-height:1.75;border-top:1px solid var(--line);margin-top:8px}
+footer a{color:var(--ink2)}
+.dayfoot{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font-size:13px;
+  color:var(--ink3);flex-wrap:wrap}
+.dayfoot a{padding:5px 11px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);color:var(--ink2)}
+.dayfoot a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);
+  text-decoration:none}
+/* 归档页 */
+.arc{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+.arc h1{margin:0 0 4px;font-size:20px;font-weight:650}
+.arc .arcsub{margin:0 0 20px;color:var(--ink3);font-size:13px}
+.arc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.arc li a{display:flex;align-items:baseline;gap:10px;padding:11px 15px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.arc li a:hover{border-color:#9ecbff;background:#f7fbff;text-decoration:none}
+.arc .ad{font-weight:600;font-variant-numeric:tabular-nums}
+.arc .aw{color:var(--ink3);font-size:12.5px}
+.arc .ac{margin-left:auto;color:var(--ink2);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){
+  .arc .ac{display:none}
+  .hubbar{flex-wrap:wrap;gap:6px 10px}
+  .hubbar a.hb-last{margin-left:0}
+}
 
 </style>
 </head>
 <body>
-<div class="bar"><b>每日情报汇总</b><span class="dim">2026-09-30 周三</span>
-<span class="dim dn-pos">第 19 / 81 期</span>
-<a href="archive.html">历史归档 →</a></div>
-<div class="top"><div class="wrap inner"><div class="toprow">
-<h1>每日情报汇总 · 2026-09-30<span class="h1d">周三</span></h1>
-<span class="sp"></span><p class="stat"><span>手办情报 <b>41</b> 条</span><span>速卖通新品 <b>0</b> 件</span></p>
-</div></div></div>
-<main class="wrap">
-  <div class="grid">
-    <section class="card"><h2>手办 / 可动人偶情报 <span class="sub">微博关注流 · 每日 09:00</span><span class="pill ok">✅ 已发布</span></h2><div class="big"><span class="n">41</span><span class="u">条情报（其中新品类 33 条）</span></div><div class="kv"><span class="hot">新品公布 <b>22</b></span><span class="hot">开订 <b>6</b></span><span class="hot">发售 <b>4</b></span><span class="hot">再版 <b>1</b></span><span>延期 <b>2</b></span><span>实物测评 <b>2</b></span><span>展会 <b>4</b></span></div><div class="note">带价格 <b>7</b> 条 · 带发售时间 <b>24</b> 条 · 配图 <b>210</b> 张</div><div class="thumbs"><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihkdinwk7oj2334334hdu.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihkybccen0j21kw1kwkbj.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihl38gt0p6j221n2uq4jk.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvz0ffazj24tm4tm4qx.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihl7n8etncj24tm4tm7wj.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008u1nDWgy1ihjphehnwvj32bc1jkkjl.jpg" alt="" loading="lazy" decoding="async"></a></div><div class="btns"><a class="btn" href="https://lyt3905.github.io/figure-intel/2026-09-30.html" target="_blank" rel="noopener">今日简报 →</a><a class="btn ghost" href="https://lyt3905.github.io/figure-intel/schedule.html" target="_blank" rel="noopener">预售出货表 →</a><a class="btn ghost" href="https://lyt3905.github.io/figure-intel/index.html" target="_blank" rel="noopener">总览 →</a></div></section>
-    <section class="card"><h2>速卖通选品扫描 <span class="sub">AliExpressMonitor · 每日 09:00</span><span class="pill" style="background:#f2f4f7;border-color:#e4e7ec;color:#8b95a3">— 当日无数据</span></h2><div class="empty">今天没有扫到新商品（上游任务未跑或 0 件新品）。<br><a href="https://lyt3905.github.io/aliexpress-scan-intel/" target="_blank" rel="noopener">打开选品情报站 →</a></div></section>
+<div class="hubbar"><span class="hb-t">每日情报汇总</span><span class="hb-d">2026-09-30 周三</span>
+<span class="hb-i">第 19 / 81 期</span><a class="hb-last" href="archive.html">历史归档 →</a><a href="https://lyt3905.github.io/figure-intel/" target="_blank" rel="noopener">手办情报站 →</a></div>
+<header class="top"><div class="wrap inner">
+  <div class="toprow">
+    <h1>每日情报汇总　<span class="h1d">· 09-30 周三</span></h1>
+    <span class="sub">微博新品 + 速卖通新品，一页看全</span>
+    <span class="sp"></span>
+    <div class="stat"><span>微博情报 <b>41</b> 条</span><span>速卖通新品 <b>0</b> 件</span></div>
   </div>
-  <div class="dayfoot"><span>继续翻看</span><a href="2026-09-29.html">← 2026-09-29</a><a href="2026-10-01.html">2026-10-01 →</a></div>
+  <div class="toolbar"><nav class="daynav" aria-label="日期时间线"
+    data-prev="2026-09-29.html"
+    data-next="2026-10-01.html"><a class="dn-btn" href="2026-09-29.html" rel="prev" title="上一期 2026-09-29"><span class="dn-ar">‹</span><span class="dn-t">09-29</span><span class="dn-w">周二</span></a><select class="dn-sel" id="dn-sel" aria-label="跳转到指定日期" title="选择要看的日期"><option value="2026-08-27.html">08-27 周四</option><option value="2026-08-29.html">08-29 周六</option><option value="2026-09-09.html">09-09 周三</option><option value="2026-09-12.html">09-12 周六</option><option value="2026-09-14.html">09-14 周一</option><option value="2026-09-15.html">09-15 周二</option><option value="2026-09-16.html">09-16 周三</option><option value="2026-09-17.html">09-17 周四</option><option value="2026-09-18.html">09-18 周五</option><option value="2026-09-19.html">09-19 周六</option><option value="2026-09-21.html">09-21 周一</option><option value="2026-09-22.html">09-22 周二</option><option value="2026-09-23.html">09-23 周三</option><option value="2026-09-24.html">09-24 周四</option><option value="2026-09-25.html">09-25 周五</option><option value="2026-09-26.html">09-26 周六</option><option value="2026-09-28.html">09-28 周一</option><option value="2026-09-29.html">09-29 周二</option><option value="2026-09-30.html" selected>09-30 周三</option><option value="2026-10-01.html">10-01 周四</option><option value="2026-10-02.html">10-02 周五</option><option value="2026-10-03.html">10-03 周六</option><option value="2026-10-05.html">10-05 周一</option><option value="2026-10-06.html">10-06 周二</option><option value="2026-10-07.html">10-07 周三</option><option value="2026-10-08.html">10-08 周四</option><option value="2026-10-09.html">10-09 周五</option><option value="2026-10-10.html">10-10 周六</option><option value="2026-10-11.html">10-11 周日</option><option value="2026-10-13.html">10-13 周二</option><option value="2026-10-14.html">10-14 周三</option><option value="2026-10-15.html">10-15 周四</option><option value="2026-10-16.html">10-16 周五</option><option value="2026-10-17.html">10-17 周六</option><option value="2026-10-18.html">10-18 周日</option><option value="2026-10-19.html">10-19 周一</option><option value="2026-10-20.html">10-20 周二</option><option value="2026-10-21.html">10-21 周三</option><option value="2026-10-22.html">10-22 周四</option><option value="2026-10-23.html">10-23 周五</option><option value="2026-10-24.html">10-24 周六</option><option value="2026-10-26.html">10-26 周一</option><option value="2026-10-27.html">10-27 周二</option><option value="2026-10-28.html">10-28 周三</option><option value="2026-10-29.html">10-29 周四</option><option value="2026-10-30.html">10-30 周五</option><option value="2026-10-31.html">10-31 周六</option><option value="2026-11-01.html">11-01 周日</option><option value="2026-11-02.html">11-02 周一</option><option value="2026-11-03.html">11-03 周二</option><option value="2026-11-04.html">11-04 周三</option><option value="2026-11-05.html">11-05 周四</option><option value="2026-11-06.html">11-06 周五</option><option value="2026-11-07.html">11-07 周六</option><option value="2026-11-08.html">11-08 周日</option><option value="2026-11-09.html">11-09 周一</option><option value="2026-11-10.html">11-10 周二</option><option value="2026-11-11.html">11-11 周三</option><option value="2026-11-12.html">11-12 周四</option><option value="2026-11-13.html">11-13 周五</option><option value="2026-11-14.html">11-14 周六</option><option value="2026-11-15.html">11-15 周日</option><option value="2026-11-16.html">11-16 周一</option><option value="2026-11-17.html">11-17 周二</option><option value="2026-11-18.html">11-18 周三</option><option value="2026-11-19.html">11-19 周四</option><option value="2026-11-20.html">11-20 周五</option><option value="2026-11-21.html">11-21 周六</option><option value="2026-11-22.html">11-22 周日</option><option value="2026-11-23.html">11-23 周一</option><option value="2026-11-25.html">11-25 周三</option><option value="2026-11-26.html">11-26 周四</option><option value="2026-11-27.html">11-27 周五</option><option value="2026-11-28.html">11-28 周六</option><option value="2026-12-01.html">12-01 周二</option><option value="2026-12-02.html">12-02 周三</option><option value="2026-12-03.html">12-03 周四</option><option value="2026-12-04.html">12-04 周五</option><option value="2026-12-05.html">12-05 周六</option><option value="2026-12-06.html">12-06 周日</option><option value="2026-12-07.html">12-07 周一</option></select><a class="dn-btn" href="2026-10-01.html" rel="next" title="下一期 2026-10-01"><span class="dn-t">10-01</span><span class="dn-w">周四</span><span class="dn-ar">›</span></a><span class="dn-pos">第 19 / 81 期</span></nav></div>
+</div></header>
+<main class="wrap">
+<section class="group"><div class="newhead"><h2>🆕 微博新品 · 手办 / 可动人偶</h2><span class="nh">41 条情报（新品类 33 条）</span><span class="gbar"></span></div><div class="ghint">新品公布 <b>22</b> · 开订 <b>6</b> · 发售 <b>4</b> · 再版 <b>1</b> · 延期 <b>2</b> · 实物测评 <b>2</b> · 展会 <b>4</b> ｜ 带价格 <b>7</b> 条 · 带发售时间 <b>24</b> 条 · 配图 <b>210</b> 张</div><div class="newlist"><article class="card" data-type="新品公布"><span class="idx">1</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-high">高相关</span><span class="time">2026-09-29 11:21</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1459078762/RkkgS6QnQ" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">T-Spark</span> · <span class="brand">变形金刚 / 双履带（双声道）</span></a></h3><p class="sum">T-Spark 日版变形金刚新品官图初见：MPG-27 双履带 / 双声道 &amp; 发条；另由 @小白哥乌拉诺斯 补充该弹配置更新。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1459078762/RkkgS6QnQ" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihkdinwk7oj2334334hdu.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RkkgS6QnQ" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihkdipagvtj2334334e83.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1459078762/RkkgS6QnQ" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@蓝色正午</span></a><span class="tags"><em>#变形金刚</em><em>#MPG</em><em>#T-Spark</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">2</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-high">高相关</span><span class="time">2026-09-29 23:20</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1918541453/RkoYUpsnb" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">TakaraTOMY</span> · <span class="brand">变形金刚 / 恐龙岛 part2 铁渣 &amp; 淤泥</span></a></h3><p class="sum">TakaraTOMY DCS 恐龙岛 part2 套装（铁渣 &amp; 淤泥 双人套）官图与配置更新。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1918541453/RkoYUpsnb" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihkybccen0j21kw1kwkbj.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RkoYUpsnb" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihkybcyp0sj21kw1kwkgu.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1918541453/RkoYUpsnb" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@小白哥乌拉诺斯</span></a><span class="tags"><em>#变形金刚</em><em>#DCS</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">3</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-30 02:11</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1459078762/Rkq6b5n8E" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">TakaraTOMY</span> · <span class="brand">变形金刚 / 知天晓</span></a></h3><p class="sum">日版新传奇系列 NL-08 知天晓 原始先锋团套装官图；同帖附网络漫画《变形金刚：G1 宇宙之终焉》第 8 话 知天晓的秘密（后篇）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1459078762/Rkq6b5n8E" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 12 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihl38gt0p6j221n2uq4jk.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/Rkq6b5n8E" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 12 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihl38gveo1j221c2td1kx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/Rkq6b5n8E" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 12 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ihl38guu48j221j2u3e5b.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+9</span></a></div><a class="src" href="https://weibo.com/1459078762/Rkq6b5n8E" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@蓝色正午</span></a><span class="tags"><em>#变形金刚</em><em>#新传奇系列</em></span></div></div></article><article class="card" data-type="展会"><span class="idx">4</span><div class="head"><span class="badge">展会</span><span class="rel r-high">高相关</span><span class="time">2026-09-29 21:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">千值练</span> · <span class="brand">变形金刚 / 镜像马格斯</span></a></h3><p class="sum">WF 上海 2026 会场限量发售 [铁机巧] 镜像马格斯（限定版）150 只——将 2025 年 7 月已售罄的马格斯改为镜像配色，追加骷髅头部配件与可变形大剑两个全新规部件。</p><div class="facts"><i><b>价格</b>未公布</i><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvz0ffazj24tm4tm4qx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyz80qjj24tm4tm4qs.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyzaarsj24tm4tme84.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@千值练国际有限公司</span></a><span class="tags"><em>#变形金刚</em><em>#千值练</em><em>#铁机巧</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="展会"><span class="idx">5</span><div class="head"><span class="badge">展会</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">千值练</span> · <span class="brand">变形金刚 / 紫狮柯柏文</span></a></h3><p class="sum">WF 上海会场限量 60 只 [风雷可动] 紫狮柯柏文（限定版）；该款 6 月上海 GMHS 与 7 月香港 ACG 均当日售罄。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvz0ffazj24tm4tm4qx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyz80qjj24tm4tm4qs.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyzaarsj24tm4tme84.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@千值练国际有限公司</span></a><span class="tags"><em>#变形金刚</em><em>#千值练</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="再版"><span class="idx">6</span><div class="head"><span class="badge t-new">再版</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">千值练</span> · <span class="brand">大兽神</span></a></h3><p class="sum">[合! 机巧 合体] 大兽神（再版）+ 龙王凯撒 WF 上海会场售卖；同帖另提到大雷神已优先发货给 D4 Toys 网店与小程序预订客，代理版预计 10 月中下旬至 11 月陆续到货。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvz0ffazj24tm4tm4qx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyz80qjj24tm4tm4qs.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihkvyzaarsj24tm4tme84.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/2922601510/Rko3WmhYT" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@千值练国际有限公司</span></a><span class="tags"><em>#千值练</em><em>#合机巧</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="展会"><span class="idx">7</span><div class="head"><span class="badge">展会</span><span class="rel r-mid">中相关</span><span class="time">2026-09-30 10:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/2922601510/RktakhQyU" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">千值练</span> · <span class="brand">太空堡垒 / VF-1J 米莉亚·斯特林 / 麦克斯·斯特林</span></a></h3><p class="sum long">WF 上海会场限量：Unix Square[変动力] 太空堡垒 VF-1J 米莉亚·斯特林 / 麦克斯·斯特林 夫妻机各限量 60 只；同场少量发售市面断货的系列第一弹 VF-1J，并另售 2026 年第 3 季推出的 VF-1A。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i><i><b>规格</b>全可动变形模型</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/2922601510/RktakhQyU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 3 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihl7n8etncj24tm4tm7wj.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/RktakhQyU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 3 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihl7n8fmthj24tm4tmb2b.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2922601510/RktakhQyU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 3 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/ae335c26ly1ihl7n8anfdj24tm4tmx6q.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/2922601510/RktakhQyU" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@千值练国际有限公司</span></a><span class="tags"><em>#太空堡垒</em><em>#千值练</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">8</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:42</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkol36W8q" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">和模线</span> · <span class="brand">骑士&amp;魔法 / 宇宙骑士 / 星花·琉霜 / 伊迦尔卡（斑鸠）/ 铁加曼利刃</span></a></h3><p class="sum">WF2026 上海新品参展预告：核诚治造 × 和模线【星花·琉霜】【伊迦尔卡】（《骑士&amp;魔法》官方授权商品），响指动漫 × 和模线《宇宙骑士-铁加曼利刃》，多款新品灰模实物现场展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/Rkol36W8q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008u1nDWgy1ihjphehnwvj32bc1jkkjl.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkol36W8q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008u1nDWgy1ihjphegvrmj32bc1jknpd.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkol36W8q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008u1nDWgy1ihjphedieaj32bc1jkqv5.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/3937516811/Rkol36W8q" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#和模线</em><em>#WF2026</em><em>#拼装</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">9</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:46</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkomvnb90" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">核诚治造</span> · <span class="brand">星花·蔷薇</span></a></h3><p class="sum">核诚治造「罗莎计划」第三弹 星花·蔷薇 前导预告，WF2026 上海将展出完整样品。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><a class="src" href="https://weibo.com/3937516811/Rkomvnb90" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#核诚治造</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">10</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:43</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkolvbd1n" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">核金重构</span> · <span class="brand">刺锋 RX-12</span></a></h3><p class="sum">核金重构 WF2026 展品公开：【刺锋 RX-12】成品可动模型灰模首次展出，更多展品信息待公布。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/Rkolvbd1n" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008rVc6Egy1ihko4wd1ifj30wm0u0k5b.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkolvbd1n" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008rVc6Egy1ihko4wn4zgj31qi22je81.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkolvbd1n" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008rVc6Egy1ihko4xzdr6j31qi22je81.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/3937516811/Rkolvbd1n" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#核金重构</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">11</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:45</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/RkomdDimF" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">创模玩</span> · <span class="brand">魔神Z / 魔神凯撒</span></a></h3><p class="sum">WF2026 展会限定预售：创模玩 魔神凯撒彩透版，透明外甲采用喷镀提亮工艺，线上预售限量 100 套、每 ID 限购 1 套（原博 @小蜜蜂小王子）。</p><div class="facts"><i><b>价格</b>538 元/套</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/RkomdDimF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6f8badc4gy1ihkjmmde5vj23m84ts7wi.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RkomdDimF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6f8badc4gy1ihkjmmbhxpj24so3lou0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RkomdDimF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6f8badc4gy1ihkjmmngp2j23mg4tku0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+15</span></a></div><a class="src" href="https://weibo.com/3937516811/RkomdDimF" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#创模玩</em><em>#魔神Z</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">12</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:41</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/RkokC3BYT" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">蜗之壳</span> · <span class="brand">A-07 阿努比斯 ANUBIS</span></a></h3><p class="sum">蜗之壳出品「A-07 阿努比斯 ANUBIS」1/48 比例塑料拼装模型彩色原型展示（WF2026 上海）。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i><i><b>规格</b>1/48</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/RkokC3BYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6034d271gy1ihkm7rw0zrj20rs15odnf.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RkokC3BYT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6034d271gy1ihkm7ruxi2j20rs15ojxv.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/3937516811/RkokC3BYT" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#蜗之壳</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">13</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:40</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/RkojWxuAp" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">伊甸工业</span> · <span class="brand">小道士 药指</span></a></h3><p class="sum">伊甸工业《菲日常映画》特六分布衣可动手办盲盒（4 常规 + 1 隐藏）产品实拍：小道士 药指；该系列将在 WF2026 上海线下首发（原博 @伊甸工业EdenIndustry）。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i><i><b>规格</b>特六分 MJD 盲盒</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/RkojWxuAp" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008J6KXHgy1ihkixv7xfuj31xg2klu0y.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RkojWxuAp" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008J6KXHgy1ihkixv28exj31xg2klb29.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RkojWxuAp" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008J6KXHgy1ihkixv6j5dj31xg2klu0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/3937516811/RkojWxuAp" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#伊甸工业</em><em>#可动人偶</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">14</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:38</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkoje5pca" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">伊达斯科技</span> · <span class="brand">诺姆 警用型</span></a></h3><p class="sum">WF2026 期间限定发售：诺姆警用型拼装模型，基于诺姆基础型追加警灯、多功能散弹枪、防爆盾等警用装备，官方售价 188 元，2026 年 10 月末上市。</p><div class="facts"><i><b>价格</b>188 元</i><i><b>发售</b>2026年10月末</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/Rkoje5pca" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 15 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/0083FG7xgy1ihklrulhnnj33lk4sp4qp.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkoje5pca" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 15 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/0083FG7xgy1ihklrzyq8uj30lq8c0u0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkoje5pca" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 15 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/0083FG7xgy1ihkls539gtj30lq0m841l.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+12</span></a></div><a class="src" href="https://weibo.com/3937516811/Rkoje5pca" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#伊达斯科技</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">15</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 21:40</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkok40kcH" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">圣斯基</span> · <span class="brand">天元突破 红莲螺岩 / 千兆百钻破 红莲螺岩</span></a></h3><p class="sum">圣斯基推出《天元突破》官方正版授权监修的 Q 版超可动拼装模型【千兆百钻破 红莲螺岩】，ABS/PET 材质，重磅首发（原博 @圣斯基SOSKILL）。</p><div class="facts"><i><b>规格</b>站姿高 12cm</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/Rkok40kcH" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008gmTFigy1ihkovldi0lj315o1jk7jq.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkok40kcH" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008gmTFigy1ihkovltn6dj31jk15o12q.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/Rkok40kcH" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008gmTFigy1ihkovlch43j31jk15oqc7.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+14</span></a></div><a class="src" href="https://weibo.com/3937516811/Rkok40kcH" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#圣斯基</em><em>#天元突破</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">16</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 11:02</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/Rkk90wWFg" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">蜗之壳</span> · <span class="brand">NIKKE / Cinderella: Crystal Wave</span></a></h3><p class="sum long">AmiAmi × 蜗之壳 Snail Shell 联合出品《GODDESS OF VICTORY: NIKKE》Cinderella: Crystal Wave 1/12 比例可动完成品手办，锐意开发中（原博 @蜗之壳SnailShell）。</p><div class="facts"><i><b>规格</b>1/12 可动完成品</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/Rkk90wWFg" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6034d271gy1ihkbud8wj4j21ej1yvu0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/3937516811/Rkk90wWFg" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#蜗之壳</em><em>#NIKKE</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">17</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 18:51</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/2352651453/RkndqmR0M" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Dr.Wu</span> · <span class="brand">大男人 / 镜像管道工 / 米兰德与拖车</span></a></h3><p class="sum">Dr.Wu 预告明年新品：大男人与镜像管道工、米兰德与拖车。</p><div class="facts"><i><b>发售</b>2027年</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/2352651453/RkndqmR0M" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/8c3a9cbdgy1ihkqikdxmej20m80m8n6d.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/2352651453/RkndqmR0M" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/8c3a9cbdgy1ihkqil1l4wj20m80m87dx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/2352651453/RkndqmR0M" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@DrWu玩具工作室</span></a><span class="tags"><em>#Dr.Wu</em><em>#变形金刚</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">18</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-high">高相关</span><span class="time">2026-09-29 19:01</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1088900641/RknhJ65T2" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">YOLOPARK</span> · <span class="brand">变形金刚 / AMK MINI 暗天陨 &amp; 威震天 吊卡</span></a></h3><p class="sum">YOLOPARK 官方 PV：AMK MINI 系列《变形金刚 3：月黑之时》暗天陨、威震天精涂版吊卡，通过多层精细涂装与旧化处理，WF 2026 限定发售（原博 @YOLOPARK官方，帖内含转发抽奖）。</p></div><div class="side"><a class="src" href="https://weibo.com/1088900641/RknhJ65T2" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塞伯坦守望者</span></a><span class="tags"><em>#变形金刚</em><em>#YOLOPARK</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">19</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 23:18</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1918541453/RkoXME3Xh" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">ALTER</span> · <span class="brand">蓝宝石之谜（海底两万里） / 蓝莉雅</span></a></h3><p class="sum">ALTER 1/7 PVC Figure《蓝宝石之谜（海底两万里）》蓝莉雅，2027 年 6 月发售，定价 28,800 円。</p><div class="facts"><i><b>价格</b>28,800 円</i><i><b>发售</b>2027年6月</i><i><b>规格</b>1/7 PVC Figure</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1918541453/RkoXME3Xh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky7guqchj20wl0xc7wh.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RkoXME3Xh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky7hdhw1j20hs0hs7e2.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RkoXME3Xh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky7hucc7j20hs0hs7dk.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+5</span></a></div><a class="src" href="https://weibo.com/1918541453/RkoXME3Xh" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@小白哥乌拉诺斯</span></a><span class="tags"><em>#ALTER</em><em>#手办</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">20</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 23:26</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1918541453/Rkp1boF67" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Joy Toy 暗源</span> · <span class="brand">超级街霸2</span></a></h3><p class="sum">Joy Toy 暗源宣布获得 Super Street Fighter II Turbo: The Ultimate Championship（超级街霸 2）的玩具版权。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1918541453/Rkp1boF67" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihkyh6krvhj21241etqa5.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1918541453/Rkp1boF67" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@小白哥乌拉诺斯</span></a><span class="tags"><em>#Joy Toy</em><em>#街霸</em></span></div></div></article><article class="card" data-type="发售"><span class="idx">21</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 23:12</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1918541453/RkoVojZ96" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">乐高</span> · <span class="brand">龙珠 / 神龙和悟空</span></a></h3><p class="sum">乐高 11390 神龙和悟空（Dragon Ball: Shenron &amp; Goku），2026 年 11 月 4 日发售，定价 179.99 美金，1764 颗粒。</p><div class="facts"><i><b>价格</b>179.99 美金</i><i><b>发售</b>2026年11月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1918541453/RkoVojZ96" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 16 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky1dg33qj219q1u0hdv.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RkoVojZ96" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 16 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky1e3bnlj20ya180npd.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RkoVojZ96" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 16 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ihky1ewiblj2180180u0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+13</span></a></div><a class="src" href="https://weibo.com/1918541453/RkoVojZ96" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@小白哥乌拉诺斯</span></a><span class="tags"><em>#乐高</em><em>#龙珠</em></span></div></div></article><article class="card" data-type="实物测评"><span class="idx">22</span><div class="head"><span class="badge">实物测评</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 19:57</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/5490307047/RknEnBCQ7" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">钢铁浪漫研究所</span> · <span class="brand">魔神Z / 魔神Zero</span></a></h3><p class="sum long">实物快评钢铁浪漫研究所 魔神Zero：人型约 11cm，外层全涂装，口部可张开成咆哮暴走状态，可动性强（蝴蝶肩 + 可调节胸甲 + 特制髋关节），附 38cm Giant Iron Cutter 与可收纳替换件的多功能支架。</p><div class="facts"><i><b>规格</b>约 11cm</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/5490307047/RknEnBCQ7" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005ZyLFtgy1ihksff0hb5j31d81tmqgv.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/5490307047/RknEnBCQ7" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005ZyLFtgy1ihksfflyj6j31d81tmtm9.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/5490307047/RknEnBCQ7" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005ZyLFtgy1ihksfgc4g4j31d81tmh07.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+15</span></a></div><a class="src" href="https://weibo.com/5490307047/RknEnBCQ7" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@928_Toys_Laboratory</span></a><span class="tags"><em>#魔神Z</em><em>#实物测评</em></span></div></div></article><article class="card" data-type="发售"><span class="idx">23</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 18:10</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RkmWXCjX0" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">新世纪福音战士 / 传奇版 Mark.06</span></a></h3><p class="sum">【新品现货】布鲁可积木人传奇版 新世纪福音战士 Mark.06 手办玩具（玩具之家淘宝店现货上架）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RkmWXCjX0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpcf8fc4j215o15otpy.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmWXCjX0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpceyk94j20ly0sv10y.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmWXCjX0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpcewextj20ly0svgsr.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+3</span></a></div><a class="src" href="https://weibo.com/1780845130/RkmWXCjX0" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#布鲁可</em><em>#EVA</em></span></div></div></article><article class="card" data-type="发售"><span class="idx">24</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 18:09</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RkmWl3M79" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">假面骑士 / 传奇版 甲斗王 骑士形态</span></a></h3><p class="sum">【新品现货】布鲁可假面骑士传奇版 甲斗王-骑士形态 收藏玩具手办（玩具之家淘宝店现货上架）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RkmWl3M79" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpautjgkj215o15odu3.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmWl3M79" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpausq6ej20ly0th0x1.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmWl3M79" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkpaust4zj20ly0ex76y.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/1780845130/RkmWl3M79" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#布鲁可</em><em>#假面骑士</em></span></div></div></article><article class="card" data-type="发售"><span class="idx">25</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 18:07</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RkmVP4xCT" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">T-SPARK</span> · <span class="brand">勇者王 / 我王战牙 GaoFar Renais 露妮版</span></a></h3><p class="sum">TAKARA T-SPARK 勇者王 我王战牙（GaoFar）Renais 露妮版 变形合体 现货（玩具之家淘宝店）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RkmVP4xCT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkp9id2ptj215o15oqbl.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmVP4xCT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkp9iapg3j20m80m8abc.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RkmVP4xCT" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ihkp9ibfxwj20m80m8q3y.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+3</span></a></div><a class="src" href="https://weibo.com/1780845130/RkmVP4xCT" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#T-SPARK</em><em>#勇者王</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">26</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-30 09:32</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780846941/RksZ0veof" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">青岛社</span> · <span class="brand">高智能方程式 / 凰呀 AN-21</span></a></h3><p class="sum">《新世纪 GPX 高智能方程式》35 周年纪念：凰呀 AN-21 电镀特别限定版（银色）WF2026 全球首发贩售，展会限量 300 体。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780846941/RksZ0veof" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihlfyqyj0sj25gv7ahx6s.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1780846941/RksZ0veof" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塑唐玩具</span></a><span class="tags"><em>#高智能方程式</em><em>#青岛社</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">27</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 18:12</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780846941/RkmXJyY1s" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">青岛社</span> · <span class="brand">高智能方程式 / 凰呀 AN-21</span></a></h3><p class="sum">《新世纪 GPX 高智能方程式》35 周年纪念：凰呀 AN-21 电镀特别限定版（金色）WF2026 全球首发贩售，展会限定贩售 500 体。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780846941/RkmXJyY1s" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihkpcasvhnj25gv7ah1l1.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1780846941/RkmXJyY1s" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塑唐玩具</span></a><span class="tags"><em>#高智能方程式</em><em>#青岛社</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="展会"><span class="idx">28</span><div class="head"><span class="badge">展会</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 11:23</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780846941/RkkhFeklV" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">MegaHouse</span> · <span class="brand">高智能方程式 / 超级阿斯拉达01 赛道模式</span></a></h3><p class="sum">为纪念《高智能方程式》35 周年，MegaHouse 将在 WF 上海会场限量发售「超级阿斯拉达 01 赛道模式」全新霓虹蓝限定配色，并展示多款最新原型产品（塑唐玩具）。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780846941/RkkhFeklV" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihkdjv84znj20u016gb29.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1780846941/RkkhFeklV" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塑唐玩具</span></a><span class="tags"><em>#高智能方程式</em><em>#MegaHouse</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">29</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 17:23</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780846941/RkmDJqr9Q" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">万代</span> · <span class="brand">宝可梦 / 密阿雷市套装 / 盖伊&amp;炎武王&amp;超能妙喵</span></a></h3><p class="sum">万代宝可梦比例世界上新：密阿雷市套装、盖伊 &amp; 炎武王 &amp; 超能妙喵（1/20 比例，还原《Z-A》角色与宝可梦），预售已上架，新包装配中文本地化运输盒。</p><div class="facts"><i><b>规格</b>1/20</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780846941/RkmDJqr9Q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihknxohuqhj22nm3ji4qq.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780846941/RkmDJqr9Q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihknxog543j22nm3jib29.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780846941/RkmDJqr9Q" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 4 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a25915dly1ihknxo6op0j22nm3jiu0q.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+1</span></a></div><a class="src" href="https://weibo.com/1780846941/RkmDJqr9Q" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塑唐玩具</span></a><span class="tags"><em>#万代</em><em>#宝可梦</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">30</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-09-30 10:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937986035/RktajCTS6" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">threezero</span> · <span class="brand">洛克人X / MDLX X（武力装甲）</span></a></h3><p class="sum">threezero MDLX X（武力装甲）标准版与特别版接受预购，定价 430 RMB（全国包邮）；特别版额外附赠 1-Up 配件，只限 threezero 官网及指定活动售卖。</p><div class="facts"><i><b>价格</b>430 RMB（全国包邮）</i></div></div><div class="side"><a class="src" href="https://weibo.com/3937986035/RktajCTS6" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@threezero官方微博</span></a><span class="tags"><em>#threezero</em><em>#洛克人</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">31</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 14:48</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7790031436/RklCI95wo" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">速度与激情 系列</span></a></h3><p class="sum">布鲁可积木车与道奇首次合作：速度与激情 S1 1970 Dodge Charger R/T，全新规格承袭美式肌肉车质感，将于 WF 现场首次展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7790031436/RklCI95wo" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008vcb2kgy1ihjkad1i48j32bc334u0x.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7790031436/RklCI95wo" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@布鲁可积木人</span></a><span class="tags"><em>#布鲁可</em><em>#积木车</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">32</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 14:28</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7790031436/RkluAAEy9" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">速度与激情 系列</span></a></h3><p class="sum">布鲁可积木车 速度与激情 EG01 - 1970 Ford Escort Mk1 RS1600、EG02 - 1969 Dodge Charger Daytona，将于 WF 现场首次展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7790031436/RkluAAEy9" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008vcb2kgy1ihjk6znt1bj32bc334kjl.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7790031436/RkluAAEy9" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@布鲁可积木人</span></a><span class="tags"><em>#布鲁可</em><em>#积木车</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">33</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 14:18</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7790031436/RklqxqDhG" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">赛博朋克2077 系列</span></a></h3><p class="sum">布鲁可积木车 - 赛博朋克 2077 E01（夜之城的机械座驾），将于 WF 现场首次展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7790031436/RklqxqDhG" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008vcb2kgy1ihjk3idu87j32bc334x6q.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7790031436/RklqxqDhG" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@布鲁可积木人</span></a><span class="tags"><em>#布鲁可</em><em>#积木车</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">34</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 14:38</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7790031436/RklyEnqfk" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">赛博朋克2077 系列</span></a></h3><p class="sum">布鲁可积木车 - 赛博朋克 2077 S1 - 水谷隼 郊狼，将于 WF 现场首次展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7790031436/RklyEnqfk" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008vcb2kgy1ihjk8vd2csj32bc334x6q.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7790031436/RklyEnqfk" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@布鲁可积木人</span></a><span class="tags"><em>#布鲁可</em><em>#积木车</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">35</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 14:08</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7790031436/Rklmtno4L" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">改装车 C01</span></a></h3><p class="sum">布鲁可积木车 改装车 C01，将于 WF 现场展出。</p><div class="facts"><i><b>发售</b>2026年10月3日-10月4日</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7790031436/Rklmtno4L" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008vcb2kgy1ihjjpd7lptj32bc334npe.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7790031436/Rklmtno4L" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@布鲁可积木人</span></a><span class="tags"><em>#布鲁可</em><em>#积木车</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="实物测评"><span class="idx">36</span><div class="head"><span class="badge">实物测评</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 13:33</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1794554412/Rkl8n1SzU" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">奥特曼 / 群星版 S 第 4 弹</span></a></h3><p class="sum">布鲁可奥特曼群星版 S 第 4 弹实物分享：整体选角与用料提升，胸口骨架零件增加分件并加入小幅拉伸；贝利亚、伽古拉斯伽古拉几乎全新开模，欧布暗耀使用泰塔斯素体。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1794554412/Rkl8n1SzU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6af6ba2cly1ihkhbcjlovj21qe2b77wh.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1794554412/Rkl8n1SzU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6af6ba2cly1ihkhbj0pa0j236k48ru0z.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1794554412/Rkl8n1SzU" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6af6ba2cly1ihkhbaxlwbj228j2zde82.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/1794554412/Rkl8n1SzU" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@暗之帝王</span></a><span class="tags"><em>#布鲁可</em><em>#奥特曼</em><em>#实物测评</em></span></div></div></article><article class="card" data-type="延期"><span class="idx">37</span><div class="head"><span class="badge">延期</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 15:54</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">大漫匠</span> · <span class="brand">绒绒热馅 爱瑟莉亚</span></a></h3><p class="sum">大漫匠公告：『绒绒热馅 爱瑟莉亚』1/6 手办出货期由原定 2026 年第三季度延期至 2026 年 11 月中（因国庆假期工厂排期紧张）。</p><div class="facts"><i><b>发售</b>2026年11月中</i><i><b>规格</b>1/6</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008d0KW0gy1ihkl9twxxwj31jk2bce81.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008d0KW0gy1ihkl9tsg4nj315o1qg1kx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@大漫匠Animester</span></a><span class="tags"><em>#大漫匠</em><em>#延期</em></span></div></div></article><article class="card" data-type="延期"><span class="idx">38</span><div class="head"><span class="badge">延期</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 15:54</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">大漫匠</span> · <span class="brand">月龍 胧烟Ver.</span></a></h3><p class="sum">大漫匠公告：『月龍 胧烟Ver.』1/6 手办出货期由原定 2026 年第三季度延期至 2026 年 10 月。</p><div class="facts"><i><b>发售</b>2026年10月</i><i><b>规格</b>1/6</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008d0KW0gy1ihkl9twxxwj31jk2bce81.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008d0KW0gy1ihkl9tsg4nj315o1qg1kx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/7521335444/Rkm3Fselu" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@大漫匠Animester</span></a><span class="tags"><em>#大漫匠</em><em>#延期</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">39</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 18:00</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3963601049/RkmSEm5M6" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">黑色木马</span> · <span class="brand">高达 / 百式 / 黄金武士改</span></a></h3><p class="sum">黑色木马 1/144 百式 / 黄金武士改 改件（原博 @路边de大叔）。</p></div><div class="side"><a class="src" href="https://weibo.com/3963601049/RkmSEm5M6" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@路边de大叔</span></a><span class="tags"><em>#高达</em><em>#改件</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">40</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-low">低相关</span><span class="time">2026-09-29 13:26</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1967352904/Rkl5ryBUt" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">MusicBOX</span> · <span class="brand">BanG Dream! / 仓田真白</span></a></h3><p class="sum">WF2026 上海贩售：BanG Dream! 仓田真白 1/7 GK 手办白膜（附 2mm 亚克力棒 × 2），高 230mm，贩售价格 1000rmb（原型 @梓鸽Dazge）。</p><div class="facts"><i><b>价格</b>1000rmb</i><i><b>发售</b>2026年10月3日-10月4日</i><i><b>规格</b>1/7 · 高 230mm</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1967352904/Rkl5ryBUt" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008CVzAJgy1ihjhpjmrp4j30mz0mztf0.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1967352904/Rkl5ryBUt" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008CVzAJgy1ihjhpkbfxpj30my0mzqmj.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1967352904/Rkl5ryBUt" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/008CVzAJgy1ihjhpkwn2gj30mz0mzqmv.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+15</span></a></div><a class="src" href="https://weibo.com/1967352904/Rkl5ryBUt" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@旋转台灯</span></a><span class="tags"><em>#GK</em><em>#WF2026</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">41</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-09-29 19:01</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1088900641/RknhFw3nc" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">52TOYS</span> · <span class="brand">异形 / 普罗米修斯工程师</span></a></h3><p class="sum">52TOYS 闪电奇舞系列推出《异形》普罗米修斯工程师可动人偶。</p></div><div class="side"><a class="src" href="https://weibo.com/1088900641/RknhFw3nc" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塞伯坦守望者</span></a><span class="tags"><em>#52TOYS</em><em>#异形</em><em>#可动人偶</em></span></div></div></article></div></section>
+<section class="group"><div class="newhead"><h2>🆕 速卖通新品</h2><span class="nh">今天没有扫到新商品</span><span class="gbar"></span></div><div class="empty">今天没有扫到新商品（上游任务未跑或 0 件新品）。<br><a href="https://lyt3905.github.io/aliexpress-scan-intel/" target="_blank" rel="noopener">打开选品情报站 →</a></div></section>
+<div class="dayfoot"><span>继续翻看</span><a href="2026-09-29.html">← 2026-09-29 周二</a><a href="2026-10-01.html">2026-10-01 周四 →</a></div>
 </main>
 <footer>数据源：手办情报（微博关注流）· 速卖通选品（AliExpressMonitor 扫描库）<br>
-本页只做汇总，明细在各自站点；由 build_hub.py 每日自动生成</footer>
+本页只做汇总展示，明细与配图都在各自站点 ·
+<a href="https://lyt3905.github.io/figure-intel/" target="_blank" rel="noopener">figure-intel</a> ·
+<a href="https://lyt3905.github.io/aliexpress-scan-intel/" target="_blank" rel="noopener">aliexpress-scan-intel</a><br>
+由 build_hub.py 每日自动生成</footer>
+<script>
+/* 日期时间线：下拉任选 / 键盘 [ ] 翻页 */
+(function(){
+  var nav = document.querySelector('.daynav');
+  if (!nav) return;
+  var prev = nav.getAttribute('data-prev') || '';
+  var next = nav.getAttribute('data-next') || '';
+  var sel  = document.getElementById('dn-sel');
+  if (sel) sel.addEventListener('change', function(){
+    if (sel.value) location.href = sel.value;
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.activeElement, tag = a ? a.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === '['){ if (!prev) return; e.preventDefault(); location.href = prev; }
+    if (e.key === ']'){ if (!next) return; e.preventDefault(); location.href = next; }
+  });
+})();
+/* 滚动方向感应：下滚收起顶栏，上滚 / 回到顶部立刻回来 */
+(function(){
+  var top = document.querySelector('header.top');
+  if (!top) return;
+  var lastY = window.pageYOffset || 0, ticking = false;
+  function inTop(){
+    var a = document.activeElement;
+    return !!(a && top.contains(a));
+  }
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.pageYOffset || 0, dy = y - lastY;
+      if (!inTop()){
+        if (dy > 4 && y > 160) top.classList.add('hide');
+        else if (dy < -4 || y <= 160) top.classList.remove('hide');
+      }
+      lastY = y;
+      ticking = false;
+    });
+  }, {passive:true});
+})();
+</script>
 </body>
 </html>

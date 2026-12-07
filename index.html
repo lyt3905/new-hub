@@ -3,85 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日情报汇总 · 2026-12-07</title>
+<title>每日情报汇总 · 2026-12-07 · 微博新品 + 速卖通新品</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--line:#e4e7ec;--ink:#16181d;--ink2:#5a6472;
---ink3:#8b95a3;--accent:#2f6fed;--accent-soft:#eaf1fe;--ok:#1a7a45;--ok-bg:#e6f3ea;
---warn:#8a5a00;--warn-bg:#fdf3e2}
+
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e4e7ec; --ink:#16181d; --ink2:#5a6472;
+  --ink3:#8b95a3; --accent:#2f6fed; --accent-soft:#eaf1fe;
+  --high:#c5221f; --high-bg:#fdeceb; --mid:#1558c0; --mid-bg:#e8f0fe;
+  --low:#5f6b7a; --low-bg:#eef0f3;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",
+       "PingFang SC","Hiragino Sans GB",sans-serif;
+}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.bar{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#1f2430;color:#fff;
-font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar b{font-weight:600}
-.bar .dim{opacity:.72}
-.bar a{color:#9ecbff;text-decoration:none;margin-left:auto}
-.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
-.top .inner{padding:14px 0 12px}
-.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-h1{margin:0;font-size:21px;letter-spacing:.2px}
-h1 .h1d{font-size:13.5px;color:var(--ink3);font-weight:400;margin-left:8px}
+
+/* 顶栏 */
+/* 顶栏：下滚收起（正文零遮挡）、上滚立刻回来 —— 与总览页同一套手势 */
+.top{background:var(--card);border-bottom:1px solid var(--line);
+     position:sticky;top:0;z-index:9;transition:transform .22s ease}
+.top.hide{transform:translateY(-100%)}
+.top .inner{padding:12px 0 10px}
+h1{margin:0 0 6px;font-size:22px;letter-spacing:.2px}
+/* 行 1：标题 + 来源说明 + 未读胶囊 + 核心数字，压成一行 */
+.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px}
+.toprow h1{margin:0;font-size:19px;letter-spacing:.2px;white-space:nowrap}
+.toprow h1 .h1d{font-size:13.5px;color:var(--ink3);font-weight:400}
 .sp{flex:1 1 auto}
-.stat{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:12.5px;color:var(--ink3)}
-.stat b{color:var(--ink2);font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;
-background:var(--accent-soft);border:1px solid #c9d8f5;color:#1b4bb8;font-size:12px;font-weight:600}
-.pill.ok{background:var(--ok-bg);border-color:#c3e2cd;color:var(--ok)}
-.pill.warn{background:var(--warn-bg);border-color:#eed9b0;color:var(--warn)}
-main{padding:22px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
-display:flex;flex-direction:column;gap:12px}
-.card h2{margin:0;font-size:16.5px;display:flex;align-items:center;gap:9px}
-.card h2 .sub{font-size:12px;color:var(--ink3);font-weight:400}
-.big{display:flex;align-items:baseline;gap:8px}
-.big .n{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
-.big .u{font-size:13px;color:var(--ink3)}
-.kv{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:12.5px}
-.kv span{background:#f2f4f7;border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--ink2)}
-.kv span b{color:var(--ink);font-weight:600}
-.kv span.hot{background:var(--accent-soft);border-color:#c9d8f5;color:#1b4bb8}
-.note{font-size:12.5px;color:var(--ink3);line-height:1.55}
-.thumbs{display:flex;gap:8px;overflow:hidden}
-.thumbs img{width:74px;height:74px;object-fit:cover;border-radius:9px;border:1px solid var(--line);
-background:#f2f4f7;display:block}
-.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:4px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
-border:1px solid #c9d8f5;background:var(--accent-soft);color:#1b4bb8;font-size:13px;font-weight:600}
-.btn:hover{background:#dfeafd;text-decoration:none}
-.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink2);font-weight:500}
-.empty{font-size:13px;color:var(--ink3);background:#f8f9fb;border:1px dashed var(--line);
-border-radius:10px;padding:14px}
-.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px}
-.sec h2{margin:0;font-size:15px}
-.sec .h{font-size:12.5px;color:var(--ink3)}
-.sec .r{margin-left:auto;font-size:12px;color:var(--ink3)}
-.dayfoot{display:flex;align-items:center;gap:12px;margin:24px 0 8px;font-size:13px;color:var(--ink3)}
-.dayfoot a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
-footer{padding:26px 0 34px;color:var(--ink3);font-size:12.5px;text-align:center}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.thumbs img{width:62px;height:62px}}
+.sub{color:var(--ink3);font-size:12.5px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+.stat{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;
+  margin:0;font-size:12.5px;color:var(--ink3)}
+.stat span{color:var(--ink2)}
+.stat span b{color:var(--ink2);font-weight:600}
+.stat .un-pill{background:#eaf1fe;border:1px solid #c9d8f5;color:#2f6fed;
+  border-radius:999px;padding:3px 11px}
+.stat .un-pill b{color:#2f6fed}
+/* 行 2：时间线 + 搜索 + 视图切换，同一排；窄屏自动换行 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+
+/* 日期时间线：读完一天直接翻到前一天 / 后一天（翻页按钮 + 下拉任选日期，同一排） */
+.daynav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  flex:0 1 auto;min-width:0}
+.dn-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);border-radius:8px;padding:4px 10px;
+  font-size:12.5px;white-space:nowrap;cursor:pointer;transition:.12s}
+.dn-btn:hover{border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft);text-decoration:none}
+.dn-btn .dn-ar{font-size:14px;line-height:1;opacity:.75}
+.dn-btn .dn-w{color:var(--ink3);font-size:11.5px}
+.dn-btn.off{opacity:.45;cursor:not-allowed;background:var(--bg)}
+.dn-btn.off:hover{border-color:var(--line);color:var(--ink2);background:var(--bg)}
+.dn-sel{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:8px;padding:4px 8px;font-size:12.5px;font-family:inherit;
+  cursor:pointer;max-width:200px}
+.dn-sel:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.dn-pos{font-size:12px;color:var(--ink3);white-space:nowrap}
+.dn-idx{font-size:12.5px;white-space:nowrap}
+.dn-hint{font-size:11.5px;color:var(--ink3);white-space:nowrap;opacity:.85}
+/* 页脚翻页条：长页面读完在底部，就地翻到相邻一期 */
+.dayfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:9px;margin:14px 0 0;padding:18px 0 6px;border-top:1px solid var(--line)}
+.dayfoot .df-t{font-size:12.5px;color:var(--ink3)}
+.dayfoot .dn-btn{padding:7px 15px;font-size:13px}
+.dn-btn.dn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.dn-btn.dn-primary:hover{background:#2560d8;border-color:#2560d8;color:#fff}
+
+/* 控件 */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  flex:1 1 300px;margin-top:0;padding-bottom:0}
+#q{flex:1 1 180px;min-width:150px;padding:7px 12px;border:1px solid var(--line);
+  border-radius:8px;font-size:13.5px;font-family:inherit;background:var(--bg)}
+#q:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);
+  background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;
+  font-family:inherit;transition:.12s}
+.chip:hover{border-color:#c9d2de;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--ink3);font-size:12.5px;margin-left:auto;white-space:nowrap}
+/* 分类 / 相关度筛选条：只在「全部情报」视图出现，不占默认视图的高度 */
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.view-new .filterbar{display:none}
+
+/* 视图切换：新品清单 / 全部情报 */
+.view-new .group-all{display:none}
+.views{display:flex;gap:4px;margin-top:0;background:var(--bg);
+  border:1px solid var(--line);border-radius:11px;padding:4px;width:fit-content}
+.view{border:0;background:transparent;color:var(--ink2);font-family:inherit;
+  font-size:13.5px;font-weight:600;padding:7px 16px;border-radius:8px;
+  cursor:pointer;transition:.15s;white-space:nowrap}
+.view:hover{color:var(--ink)}
+.view.on{background:var(--card);color:var(--accent);
+  box-shadow:0 1px 4px rgba(20,30,50,.1)}
+.view b{font-weight:700}
+.view .vh{font-weight:400;opacity:.62;font-size:12px;margin-left:3px}
+
+/* 新品清单：同一款产品的多条报道 */
+.reports{margin:0;font-size:12.5px;color:var(--ink2);background:var(--bg);
+  border:1px dashed var(--line);border-radius:8px;padding:7px 10px;
+  display:flex;flex-wrap:wrap;gap:6px 12px}
+.reports span{display:inline-flex;align-items:center;gap:4px}
+.reports .k{color:var(--ink3);font-size:12px}
+.kinds{display:inline-flex;gap:4px}
+.kinds em{font-style:normal;font-size:11.5px;color:var(--ink3);
+  background:var(--bg);border:1px solid var(--line);border-radius:5px;
+  padding:1px 6px}
+
+/* 纯新品清单：脱离情报分类的单列编号列表 */
+.newlist{display:flex;flex-direction:column;gap:11px}
+.newlist .card{position:relative;padding-left:52px}
+.newlist .idx{position:absolute;left:15px;top:15px;width:24px;height:24px;
+  border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;line-height:1}
+.rank{display:inline-flex;align-items:center;gap:5px;font-size:12px;
+  font-weight:600;border-radius:6px;padding:2px 9px;letter-spacing:.2px}
+.rank-1{background:#e3f5ea;color:#1a7a45}
+.rank-2{background:#fdf3dc;color:#8a6412}
+.rank-3{background:#ede7fd;color:#5b3ec8}
+.rank-4{background:#eef0f3;color:#5f6b7a}
+.newhead{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.newhead h2{margin:0;font-size:15px;font-weight:650;letter-spacing:.2px}
+.newhead .nh{color:var(--ink3);font-size:12.5px;font-weight:400}
+.newhead .gbar{margin-left:auto;height:3px;width:38px;border-radius:2px;
+  background:#e9edf3}
+
+/* 卡片 */
+main{padding:20px 0 60px}
+.group{margin-bottom:26px}
+.group h2{display:flex;align-items:center;gap:9px;margin:0 0 13px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);font-size:15px;
+  font-weight:650;letter-spacing:.2px}
+.group h2 .gn{color:var(--ink3);font-size:12.5px;font-weight:400}
+.group h2 .gbar{margin-left:auto;height:3px;width:38px;border-radius:2px;
+  background:#e9edf3}
+.group.off{display:none}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 17px 15px;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:#cfd8e5;box-shadow:0 2px 10px rgba(20,30,50,.06)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:20px;
+  align-items:start}
+.main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.side{display:flex;flex-direction:column;gap:10px;align-items:stretch;
+  border-left:1px solid var(--line);padding-left:17px;min-width:0}
+.side .src{align-self:flex-start}
+.side .tags{align-self:flex-start}
+.head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:6px;font-weight:600;
+  letter-spacing:.2px}
+.t-new{background:#ede7fd;color:#5b3ec8}
+.t-open{background:#e3f5ea;color:#1a7a45}
+.t-sale{background:#fdeee2;color:#a8541a}
+.t-reprint{background:#e6f1f7;color:#1a6285}
+.t-delay{background:#fdeceb;color:#b3261e}
+.t-event{background:#fdf3dc;color:#8a6412}
+.t-review{background:#eaeaf0;color:#4d5364}
+.t-promo{background:#fce8f3;color:#a1336e}
+.t-other{background:#eef0f3;color:#5f6b7a}
+.rel{font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+.r-high{background:var(--high-bg);color:var(--high)}
+.r-mid{background:var(--mid-bg);color:var(--mid)}
+.r-low{background:var(--low-bg);color:var(--low)}
+.time{margin-left:auto;color:var(--ink3);font-size:12px;white-space:nowrap}
+.card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:650}
+.card h3 .brand{color:var(--ink)}
+.card h3 .line{color:var(--ink2);font-weight:500;font-size:13.5px}
+/* 标题本身即链接：点标题也能跳原博 */
+.card h3 a{color:inherit;text-decoration:none;cursor:pointer}
+.card h3 a:hover{color:var(--accent);text-decoration:underline;
+  text-underline-offset:3px}
+.card h3 a:focus-visible{outline:2px solid var(--accent-soft);
+  border-radius:3px}
+.sum{margin:0;color:var(--ink2);font-size:13.5px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:1px 0 0}
+.facts i{font-style:normal;background:var(--bg);border:1px solid var(--line);
+  border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--ink2)}
+.facts i b{color:var(--ink);font-weight:600;margin-right:3px}
+.why{background:#fbfaf4;border-left:3px solid #e0c98a;border-radius:4px;
+  padding:7px 10px;font-size:12.5px;color:#6b5a24}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:13px;
+  font-weight:600;background:var(--accent-soft);border-radius:8px;
+  padding:6px 12px}
+.src:hover{background:#dce8fd;text-decoration:none}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags em{font-style:normal;font-size:11.5px;color:var(--ink3)}
+
+/* 缩略图（右栏顶部，方案 A）：点击放大预览 */
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.thumb{position:relative;width:74px;height:74px;padding:0;flex:0 0 auto;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  background:var(--bg);cursor:zoom-in;display:block;font:inherit;
+  transition:border-color .15s,box-shadow .15s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .28s ease}
+.thumb:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(20,30,50,.12)}
+.thumb:hover img{transform:scale(1.07)}
+.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb .more{position:absolute;right:3px;bottom:3px;background:rgba(12,15,20,.74);
+  color:#fff;font-size:11px;font-weight:600;line-height:1.45;
+  padding:0 6px;border-radius:999px;pointer-events:none}
+.thumb.tre{box-shadow:inset 0 0 0 2px #f0d9a0}
+.thumb.tre::after{content:"转";position:absolute;left:3px;top:3px;
+  background:rgba(180,140,30,.88);color:#fff;font-size:10px;
+  padding:0 5px;border-radius:5px;line-height:1.5}
+
+/* 放大预览（lightbox） */
+.lb{position:fixed;inset:0;z-index:100;display:none;
+  background:rgba(10,13,18,.93);-webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);flex-direction:column;align-items:center;
+  justify-content:center;padding:56px 76px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 172px);object-fit:contain;
+  border-radius:6px;background:#101318;box-shadow:0 12px 44px rgba(0,0,0,.5)}
+.lb .cap{color:#e9edf4;font-size:13.5px;margin-top:14px;text-align:center;
+  max-width:min(90vw,900px);line-height:1.6}
+.lb .cap a{color:#9dc0ff}
+.lb .cap .k{color:#98a2b3;font-size:12.5px}
+.lb-btn{border:0;cursor:pointer;font-family:inherit;color:#fff;
+  background:rgba(255,255,255,.12);border-radius:10px;transition:.15s}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-btn:disabled{opacity:.22;cursor:default}
+.lb-close{position:absolute;top:18px;right:22px;width:40px;height:40px;
+  font-size:22px;line-height:1;border-radius:50%}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:70px;
+  font-size:24px;line-height:1}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-hint{color:#ffd9a8;font-size:13.5px;text-align:center;line-height:1.75;
+  max-width:560px;padding:26px 18px;background:rgba(255,255,255,.06);
+  border-radius:10px}
+.lb-hint code{background:rgba(255,255,255,.14);padding:1px 6px;border-radius:4px;
+  font-size:12.5px}
+.lb-idx{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:#aab3c2;font-size:12.5px;letter-spacing:.4px}
+.lb-ori{position:absolute;bottom:18px;right:22px;color:#9dc0ff;font-size:12.5px}
+body.lb-lock{overflow:hidden}
+
+@media(max-width:860px){
+  .lb{padding:52px 12px 60px}
+  .lb-nav{width:38px;height:56px;font-size:20px}
+  .lb-prev{left:6px}.lb-next{right:6px}
+  .lb .cap{font-size:12.5px}
+}
+.empty{text-align:center;color:var(--ink3);padding:60px 0;font-size:14px}
+.legend{margin:18px 0 10px;color:var(--ink3);font-size:12.5px}
+@media(max-width:860px){
+  .body{grid-template-columns:1fr;gap:0}
+  .side{border-left:0;border-top:1px solid var(--line);padding-left:0;
+    padding-top:11px;margin-top:11px;flex-direction:row;flex-wrap:wrap;
+    align-items:center;gap:9px;width:100%}
+  .side .facts{flex:1 1 100%}
+  .side .thumbs{flex:1 1 100%}
+  .toprow .sp{display:none}
+  .stat{flex:1 1 100%}
+  .toolbar{gap:8px}
+  .controls{flex:1 1 100%}
+  .views{width:100%}
+  .view{flex:1;text-align:center}
+}
+@media(max-width:640px){
+  h1{font-size:19px}
+  .count{margin-left:0;width:100%}
+  .card{padding:13px 14px 14px}
+  .toprow h1{font-size:17px}
+  .sub{max-width:100%}
+  .dn-sel{max-width:130px}
+}
+/* 未读 / 已读：本日新出现的条目读到即自动标记已读 */
+.unreadbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  margin:0 0 16px;padding:10px 13px;border-radius:11px;
+  border:1px solid #cfdffb;background:linear-gradient(180deg,#f4f8ff,#edf3ff)}
+.unreadbar.done{border-color:#cfe9d8;background:linear-gradient(180deg,#f3fbf6,#ecf8f1)}
+.unreadbar .ub-t{font-size:13.5px;color:var(--ink2)}
+.unreadbar .ub-t b{font-size:15.5px;color:var(--accent);font-weight:700}
+.unreadbar.done .ub-t b{color:#1a7a45}
+.unreadbar .sp{flex:1 1 auto}
+.unreadbar .ub-hint{flex:1 1 100%;font-size:12px;color:var(--ink3);
+  margin-top:-1px;line-height:1.5}
+.ubtn{border:1px solid #c3d6f8;background:#fff;color:var(--accent);
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-family:inherit;
+  font-weight:600;cursor:pointer;transition:.12s;white-space:nowrap}
+.ubtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ubtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ubtn.ghost{color:var(--ink2);border-color:var(--line);font-weight:400}
+.ubtn.ghost:hover{color:var(--ink);border-color:#c9d2de;background:#fff}
+/* 未读徽章：出现在卡片头部行首，读到后由 JS 换成绿色「✓ 已读」 */
+.nbadge{font-size:11.5px;font-weight:700;letter-spacing:.2px;padding:2px 9px;
+  border-radius:6px;background:var(--accent);color:#fff}
+.nbadge.read{background:#e6f3ea;color:#1a7a45;font-weight:600}
+.card.read{box-shadow:inset 3px 0 0 0 #cfe9d8}
+.card.read:hover{box-shadow:inset 3px 0 0 0 #cfe9d8,0 2px 10px rgba(20,30,50,.06)}
+#probe{display:none}
+@media(max-width:640px){
+  .unreadbar .ub-t{flex:1 1 100%}
+  .unreadbar .sp{display:none}
+  .ubtn{flex:1 1 auto;text-align:center}
+  /* 窄屏：星期与键盘提示先让位，保证上一期 / 下一期两个按钮不换行 */
+  .dn-btn .dn-w{display:none}
+  .dn-hint{display:none}
+  .dn-idx{margin-left:0}
+  .dn-pos{display:none}
+}
+/* 价格 / 时间标记：一眼看出哪些条目带可下单信息 */
+.flag{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;
+      padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;
+      max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.f-price{background:#fff4e5;color:#a85700;border:1px solid #ffd8a8}
+.f-pre{background:#eaf6ee;color:#1a7f45;border:1px solid #b7e4c7}
+.f-date{background:#eef2ff;color:#3b4fbf;border:1px solid #c9d4ff}
+@media print{
+  .flag{border-color:#ccc}
+  .unreadbar{display:none}
+  .daynav{display:none}
+  .dayfoot{display:none}
+  .top{position:static;transform:none}
+  .controls{display:none}
+  body{background:#fff}.card{break-inside:avoid;box-shadow:none}
+}
+
+
+/* ---- new-hub 补充：分组标题、空态、页脚、归档页 ---- */
+.group{margin-bottom:26px}
+.hubbar{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#1f2430;
+  color:#fff;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+.hubbar .hb-t{font-weight:600}
+.hubbar .hb-d{opacity:.72}
+.hubbar .hb-i{opacity:.55}
+.hubbar a{color:#9ecbff;text-decoration:none}
+.hubbar a.hb-last{margin-left:auto}
+.hubbar a+a{margin-left:14px}
+.stat .un-pill{background:#eaf1fe;border:1px solid #c9d8f5;color:#2f6fed;
+  border-radius:999px;padding:3px 11px}
+.stat .un-pill b{color:#2f6fed}
+.ghint{font-size:12.5px;color:var(--ink3);margin:-4px 0 12px;line-height:1.6}
+.ghint b{color:var(--ink2);font-weight:600}
+.card .sum{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card .sum.long{cursor:pointer}
+.card .sum.long.open{-webkit-line-clamp:unset;display:block}
+.tag-more{font-style:normal;font-size:11.5px;color:var(--ink3)}
+footer{padding:22px 0 40px;color:var(--ink3);font-size:12.5px;text-align:center;
+  line-height:1.75;border-top:1px solid var(--line);margin-top:8px}
+footer a{color:var(--ink2)}
+.dayfoot{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font-size:13px;
+  color:var(--ink3);flex-wrap:wrap}
+.dayfoot a{padding:5px 11px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);color:var(--ink2)}
+.dayfoot a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);
+  text-decoration:none}
+/* 归档页 */
+.arc{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+.arc h1{margin:0 0 4px;font-size:20px;font-weight:650}
+.arc .arcsub{margin:0 0 20px;color:var(--ink3);font-size:13px}
+.arc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.arc li a{display:flex;align-items:baseline;gap:10px;padding:11px 15px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.arc li a:hover{border-color:#9ecbff;background:#f7fbff;text-decoration:none}
+.arc .ad{font-weight:600;font-variant-numeric:tabular-nums}
+.arc .aw{color:var(--ink3);font-size:12.5px}
+.arc .ac{margin-left:auto;color:var(--ink2);font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){
+  .arc .ac{display:none}
+  .hubbar{flex-wrap:wrap;gap:6px 10px}
+  .hubbar a.hb-last{margin-left:0}
+}
 
 </style>
 </head>
 <body>
-<div class="bar"><b>每日情报汇总</b><span class="dim">2026-12-07 周一</span>
-<span class="dim dn-pos">第 81 / 81 期</span>
-<a href="archive.html">历史归档 →</a></div>
-<div class="top"><div class="wrap inner"><div class="toprow">
-<h1>每日情报汇总 · 2026-12-07<span class="h1d">周一</span></h1>
-<span class="sp"></span><p class="stat"><span>手办情报 <b>14</b> 条</span><span>速卖通新品 <b>21</b> 件</span><span>待出货 <b>250</b> 款</span></p>
-</div></div></div>
-<main class="wrap">
-  <div class="grid">
-    <section class="card"><h2>手办 / 可动人偶情报 <span class="sub">微博关注流 · 每日 09:00</span><span class="pill ok">✅ 已发布</span></h2><div class="big"><span class="n">14</span><span class="u">条情报（其中新品类 12 条）</span></div><div class="kv"><span class="hot">新品公布 <b>4</b></span><span class="hot">开订 <b>3</b></span><span class="hot">发售 <b>2</b></span><span class="hot">再版 <b>3</b></span><span>实物测评 <b>2</b></span></div><div class="note">带价格 <b>2</b> 条 · 带发售时间 <b>2</b> 条 · 配图 <b>124</b> 张</div><div class="note">预售出货表（2026-12 起 14 个月）：未来 <b>250</b> 款待出货 · 本月 <b>31</b> · 下月 <b>13</b> · 峰值 2027-03 <b>51</b> 款（全表累计 395 款）</div><div class="thumbs"><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/eab8e5f3ly1ijoum6crh3j257i6ienpj.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9adcfxaj215o15okcu.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr8qqx7ojj20m80m8gp3.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr976f9nsj215o15ownw.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr98tulo0j215o15ogwx.jpg" alt="" loading="lazy" decoding="async"></a><a href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrq2oesklj210k1kwk0o.jpg" alt="" loading="lazy" decoding="async"></a></div><div class="btns"><a class="btn" href="https://lyt3905.github.io/figure-intel/2026-12-07.html" target="_blank" rel="noopener">今日简报 →</a><a class="btn ghost" href="https://lyt3905.github.io/figure-intel/schedule.html" target="_blank" rel="noopener">预售出货表 →</a><a class="btn ghost" href="https://lyt3905.github.io/figure-intel/index.html" target="_blank" rel="noopener">总览 →</a></div></section>
-    <section class="card"><h2>速卖通选品扫描 <span class="sub">AliExpressMonitor · 每日 09:00</span><span class="pill ok">✅ 已发布</span></h2><div class="big"><span class="n">21</span><span class="u">件新品（涉及 3 家店铺）</span></div><div class="note">扫描 <b>1</b> 次（成功 <b>1</b>）· 覆盖店铺 <b>29</b> 家（成功 <b>29</b>）</div><div class="kv"><span>已忽略 <b>14</b></span><span>待处理 <b>7</b></span></div><div class="thumbs"><a href="https://www.aliexpress.com/item/1005013774936585.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sceedc5140c0046548e471fa716cc6d70j.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><a href="https://www.aliexpress.com/item/1005013762413904.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S6033436778b44fd49efae7b30ddc5646M.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><a href="https://www.aliexpress.com/item/1005013775274416.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S15e0f68b3e794674b6704dd871107dc2g.png_350x350.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><a href="https://www.aliexpress.com/item/1005013775332160.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S0f4b792a6b524994a81d1345c702b6b2P.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><a href="https://www.aliexpress.com/item/1005013775300790.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S409e41ebe3e54496825106fca3717c075.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><a href="https://www.aliexpress.com/item/1005013762813641.html" target="_blank" rel="noopener"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sfd75ec63a5d0421092408e6f40c0b914s.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><div class="btns"><a class="btn" href="https://lyt3905.github.io/aliexpress-scan-intel/2026-12-07.html" target="_blank" rel="noopener">今日选品 →</a><a class="btn ghost" href="https://lyt3905.github.io/aliexpress-scan-intel/archive.html" target="_blank" rel="noopener">历史归档 →</a></div></section>
+<div class="hubbar"><span class="hb-t">每日情报汇总</span><span class="hb-d">2026-12-07 周一</span>
+<span class="hb-i">第 81 / 81 期</span><a class="hb-last" href="archive.html">历史归档 →</a><a href="https://lyt3905.github.io/figure-intel/" target="_blank" rel="noopener">手办情报站 →</a></div>
+<header class="top"><div class="wrap inner">
+  <div class="toprow">
+    <h1>每日情报汇总　<span class="h1d">· 12-07 周一</span></h1>
+    <span class="sub">微博新品 + 速卖通新品，一页看全</span>
+    <span class="sp"></span>
+    <div class="stat"><span>微博情报 <b>14</b> 条</span><span>速卖通新品 <b>21</b> 件</span><span>待出货 <b>250</b> 款</span></div>
   </div>
-  <div class="dayfoot"><span>继续翻看</span><a href="2026-12-06.html">← 2026-12-06</a></div>
+  <div class="toolbar"><nav class="daynav" aria-label="日期时间线"
+    data-prev="2026-12-06.html"
+    data-next=""><a class="dn-btn" href="2026-12-06.html" rel="prev" title="上一期 2026-12-06"><span class="dn-ar">‹</span><span class="dn-t">12-06</span><span class="dn-w">周日</span></a><select class="dn-sel" id="dn-sel" aria-label="跳转到指定日期" title="选择要看的日期"><option value="2026-08-27.html">08-27 周四</option><option value="2026-08-29.html">08-29 周六</option><option value="2026-09-09.html">09-09 周三</option><option value="2026-09-12.html">09-12 周六</option><option value="2026-09-14.html">09-14 周一</option><option value="2026-09-15.html">09-15 周二</option><option value="2026-09-16.html">09-16 周三</option><option value="2026-09-17.html">09-17 周四</option><option value="2026-09-18.html">09-18 周五</option><option value="2026-09-19.html">09-19 周六</option><option value="2026-09-21.html">09-21 周一</option><option value="2026-09-22.html">09-22 周二</option><option value="2026-09-23.html">09-23 周三</option><option value="2026-09-24.html">09-24 周四</option><option value="2026-09-25.html">09-25 周五</option><option value="2026-09-26.html">09-26 周六</option><option value="2026-09-28.html">09-28 周一</option><option value="2026-09-29.html">09-29 周二</option><option value="2026-09-30.html">09-30 周三</option><option value="2026-10-01.html">10-01 周四</option><option value="2026-10-02.html">10-02 周五</option><option value="2026-10-03.html">10-03 周六</option><option value="2026-10-05.html">10-05 周一</option><option value="2026-10-06.html">10-06 周二</option><option value="2026-10-07.html">10-07 周三</option><option value="2026-10-08.html">10-08 周四</option><option value="2026-10-09.html">10-09 周五</option><option value="2026-10-10.html">10-10 周六</option><option value="2026-10-11.html">10-11 周日</option><option value="2026-10-13.html">10-13 周二</option><option value="2026-10-14.html">10-14 周三</option><option value="2026-10-15.html">10-15 周四</option><option value="2026-10-16.html">10-16 周五</option><option value="2026-10-17.html">10-17 周六</option><option value="2026-10-18.html">10-18 周日</option><option value="2026-10-19.html">10-19 周一</option><option value="2026-10-20.html">10-20 周二</option><option value="2026-10-21.html">10-21 周三</option><option value="2026-10-22.html">10-22 周四</option><option value="2026-10-23.html">10-23 周五</option><option value="2026-10-24.html">10-24 周六</option><option value="2026-10-26.html">10-26 周一</option><option value="2026-10-27.html">10-27 周二</option><option value="2026-10-28.html">10-28 周三</option><option value="2026-10-29.html">10-29 周四</option><option value="2026-10-30.html">10-30 周五</option><option value="2026-10-31.html">10-31 周六</option><option value="2026-11-01.html">11-01 周日</option><option value="2026-11-02.html">11-02 周一</option><option value="2026-11-03.html">11-03 周二</option><option value="2026-11-04.html">11-04 周三</option><option value="2026-11-05.html">11-05 周四</option><option value="2026-11-06.html">11-06 周五</option><option value="2026-11-07.html">11-07 周六</option><option value="2026-11-08.html">11-08 周日</option><option value="2026-11-09.html">11-09 周一</option><option value="2026-11-10.html">11-10 周二</option><option value="2026-11-11.html">11-11 周三</option><option value="2026-11-12.html">11-12 周四</option><option value="2026-11-13.html">11-13 周五</option><option value="2026-11-14.html">11-14 周六</option><option value="2026-11-15.html">11-15 周日</option><option value="2026-11-16.html">11-16 周一</option><option value="2026-11-17.html">11-17 周二</option><option value="2026-11-18.html">11-18 周三</option><option value="2026-11-19.html">11-19 周四</option><option value="2026-11-20.html">11-20 周五</option><option value="2026-11-21.html">11-21 周六</option><option value="2026-11-22.html">11-22 周日</option><option value="2026-11-23.html">11-23 周一</option><option value="2026-11-25.html">11-25 周三</option><option value="2026-11-26.html">11-26 周四</option><option value="2026-11-27.html">11-27 周五</option><option value="2026-11-28.html">11-28 周六</option><option value="2026-12-01.html">12-01 周二</option><option value="2026-12-02.html">12-02 周三</option><option value="2026-12-03.html">12-03 周四</option><option value="2026-12-04.html">12-04 周五</option><option value="2026-12-05.html">12-05 周六</option><option value="2026-12-06.html">12-06 周日</option><option value="2026-12-07.html" selected>12-07 周一</option></select><span class="dn-btn off">已是最新</span><span class="dn-pos">第 81 / 81 期</span></nav></div>
+</div></header>
+<main class="wrap">
+<section class="group"><div class="newhead"><h2>🆕 微博新品 · 手办 / 可动人偶</h2><span class="nh">14 条情报（新品类 12 条）</span><span class="gbar"></span></div><div class="ghint">新品公布 <b>4</b> · 开订 <b>3</b> · 发售 <b>2</b> · 再版 <b>3</b> · 实物测评 <b>2</b> ｜ 带价格 <b>2</b> 条 · 带发售时间 <b>2</b> 条 · 配图 <b>124</b> 张<br>预售出货表（2026-12 起 14 个月）：未来 <b>250</b> 款待出货 · 本月 <b>31</b> · 下月 <b>13</b> · 峰值 2027-03 <b>51</b> 款（全表累计 395 款）</div><div class="newlist"><article class="card" data-type="发售"><span class="idx">1</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-high">高相关</span><span class="time">2026-12-06 20:30</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937986035/RuIVihooI" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">threezero</span> · <span class="brand">漫威 蜘蛛侠 / DLX 钢铁蜘蛛侠（黑金版）</span></a></h3><p class="sum long">threezero DLX 钢铁蜘蛛侠（黑金版）于天猫 threezero 旗舰店限量现货发售，定价 780 元（全国包邮）。高约 6.5 英寸（16.5cm），压铸锌合金+工程塑料骨架，约 68 个可动关节，全新黑金配色；配 2 长 2 短蜘蛛丝、张开长蜘蛛网、摆荡蜘蛛丝、可动蜘蛛爪、4 对可换眼、5 对可换手及 DLX 动作支架。仅限中国大陆及港澳台、蒙古、韩国、加拿大及美国发售，北美由 BigBadToyStore 独家。</p><div class="facts"><i><b>价格</b>780元</i><i><b>发售</b>2026年12月</i><i><b>规格</b>约16.5厘米（6.5英寸）</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937986035/RuIVihooI" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/eab8e5f3ly1ijoum6crh3j257i6ienpj.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937986035/RuIVihooI" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/eab8e5f3ly1ijoum9uql4j257i6ieu14.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937986035/RuIVihooI" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 17 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/eab8e5f3ly1ijoum9b4cij257i6ieu14.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+14</span></a></div><a class="src" href="https://weibo.com/3937986035/RuIVihooI" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@threezero官方微博</span></a><span class="tags"><em>#蜘蛛侠</em><em>#DLX</em><em>#限定</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">2</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:54</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHvUrBId" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">threezero</span> · <span class="brand">变形金刚 / DLX 擎天柱（变4 绝迹重生 标准版）</span></a></h3><p class="sum">Threezero 3A DLX 变形金刚4 绝迹重生 擎天柱 标准版可动成品，玩具之家开启预定。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHvUrBId" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9adcfxaj215o15okcu.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHvUrBId" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9aej4k5j22yo1o0x6p.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHvUrBId" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9ae5uz3j22i034ib29.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHvUrBId" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#变形金刚</em><em>#DLX</em></span></div></div></article><article class="card" data-type="再版"><span class="idx">3</span><div class="head"><span class="badge t-new">再版</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:35</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHofjHKF" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Takara Tomy</span> · <span class="brand">戴亚克隆 Diaclone / DA-88 铠装强化武器套装</span></a></h3><p class="sum">TAKARA 戴亚克隆 DA-88 铠装强化武器套装 再版，玩具之家开启预定。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHofjHKF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr8qqx7ojj20m80m8gp3.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHofjHKF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr8qqy2ngj20uk0ukn02.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHofjHKF" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 8 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr8qqwgzsj20uk0ukn05.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+5</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHofjHKF" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#戴亚克隆</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">4</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:51</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHuFxrWv" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Takara Tomy</span> · <span class="brand">变形金刚 / 威震天（新传奇 NL-11）</span></a></h3><p class="sum">TAKARA TOMY 变形金刚 新传奇系列 NL-11 威震天 成品模型，玩具之家开启预定。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHuFxrWv" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr976f9nsj215o15ownw.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHuFxrWv" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr976bz82j20uk0uktc5.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHuFxrWv" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr976c3jcj20uk0ukn05.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+8</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHuFxrWv" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#变形金刚</em><em>#新传奇</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">5</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:53</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHvibLbP" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">布鲁可</span> · <span class="brand">火影忍者 / 超越版 旗木卡卡西 / 宇智波鼬</span></a></h3><p class="sum">布鲁可积木人 火影忍者 超越版 旗木卡卡西、宇智波鼬 手办玩具新品上架。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHvibLbP" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr98tulo0j215o15ogwx.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHvibLbP" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr98tszbdj20ly0zpqaj.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHvibLbP" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr98tqpyhj20ly0vvn1w.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHvibLbP" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#火影忍者</em><em>#布鲁可</em></span></div></div></article><article class="card" data-type="实物测评"><span class="idx">6</span><div class="head"><span class="badge">实物测评</span><span class="rel r-mid">中相关</span><span class="time">2026-12-07 02:35</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1459078762/RuLjNFnDQ" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">孩之宝</span> · <span class="brand">变形金刚 / 转轮（SS86 D级）</span></a></h3><p class="sum">工作室系列 SS86 D级 转轮（86大电影）新品实物图曝光（13 张）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1459078762/RuLjNFnDQ" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 13 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrq2oesklj210k1kwk0o.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RuLjNFnDQ" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 13 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrq2olr86j20x71e04a2.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RuLjNFnDQ" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 13 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrq2ov3nhj21cq1kwzsy.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+10</span></a></div><a class="src" href="https://weibo.com/1459078762/RuLjNFnDQ" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@蓝色正午</span></a><span class="tags"><em>#变形金刚</em><em>#SS86</em></span></div></div></article><article class="card" data-type="实物测评"><span class="idx">7</span><div class="head"><span class="badge">实物测评</span><span class="rel r-low">低相关</span><span class="time">2026-12-06 18:03</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1088900641/RuHXR4Puw" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">MD</span> · <span class="brand">变形金刚 / MD006 钢索（改进版）</span></a></h3><p class="sum">MD006 钢索实物测评视频，主打不到百元的低价位。</p></div><div class="side"><a class="src" href="https://weibo.com/1088900641/RuHXR4Puw" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@塞伯坦守望者</span></a><span class="tags"><em>#变形金刚</em><em>#第三方</em></span></div></div></article><article class="card" data-type="再版"><span class="idx">8</span><div class="head"><span class="badge t-new">再版</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 19:41</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1459078762/RuIByEmAs" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">孩之宝</span> · <span class="brand">变形金刚 / 超级威震天（GS 世代精选）</span></a></h3><p class="sum">世代精选 GS 超级威震天 再版情报公布。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1459078762/RuIByEmAs" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijre35scd1j21kw0w0dkg.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RuIByEmAs" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 2 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijre35it6vj20we0c40tm.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/1459078762/RuIByEmAs" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@蓝色正午</span></a><span class="tags"><em>#变形金刚</em><em>#世代精选</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">9</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-12-07 04:22</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/RuM0T6v2k" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">WeArtDoing</span> · <span class="brand">原创 / 圣诞精灵（aruk 联名）</span></a></h3><p class="sum">原博 @WeArtDoing 公布与日本插画师 aruk 的联名新品预告：继去年「甜点精灵」后，今年推出还原童话舞会造型的「圣诞精灵」雕像。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/RuM0T6v2k" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 1 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/007zwf0Ugy1ijoz53235fj30xc1b5qab.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a></div><a class="src" href="https://weibo.com/3937516811/RuM0T6v2k" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#雕像</em><em>#联名</em></span></div></div></article><article class="card" data-type="再版"><span class="idx">10</span><div class="head"><span class="badge t-new">再版</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:49</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHtWm2Jh" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Takara Tomy</span> · <span class="brand">机甲创世纪 / TOYRISE AFC-01X</span></a></h3><p class="sum">TAKARA 多美 T-SPARK TOYRISE 机甲创世纪 AFC-01X 成品再版现货。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHtWm2Jh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr95cpwe7j215o15on6r.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHtWm2Jh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr95dfe1rj20xc0hgaqf.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHtWm2Jh" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 9 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr95cx9v8j20uk0uk7ez.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+6</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHtWm2Jh" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#机甲创世纪</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">11</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 21:20</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1459078762/RuJfHrmu0" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">孩之宝</span> · <span class="brand">变形金刚 / 狂饮（V级 雷霆拯救队）</span></a></h3><p class="sum">天尊世代 / 领袖纪元 新品实物图：V级 狂饮（雷霆拯救队）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1459078762/RuJfHrmu0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrgyfecqxj20wi0wigna.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RuJfHrmu0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrgyfkbv8j20wi0wi0ue.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1459078762/RuJfHrmu0" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 6 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/56f7c66aly1ijrgyf6su6j20wi0witaw.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+3</span></a></div><a class="src" href="https://weibo.com/1459078762/RuJfHrmu0" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@蓝色正午</span></a><span class="tags"><em>#变形金刚</em><em>#天尊世代</em></span></div></div></article><article class="card" data-type="发售"><span class="idx">12</span><div class="head"><span class="badge t-new">发售</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 16:56</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1780845130/RuHwrbhnk" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">Takara Tomy</span> · <span class="brand">变形金刚 / 迷乱 &amp; 轰隆隆 磁带套装（MPG-21）</span></a></h3><p class="sum">TAKARA 变形金刚 大师级 MPG-21 迷乱&amp;轰隆隆 磁带套装 现货发售。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1780845130/RuHwrbhnk" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9bqz7obj215o15oai3.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHwrbhnk" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9bqtryij20lv0m8q3w.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1780845130/RuHwrbhnk" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 11 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/6a258a4agy1ijr9bqutv5j20lv0m8q4i.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+8</span></a></div><a class="src" href="https://weibo.com/1780845130/RuHwrbhnk" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@玩具之家toyshome</span></a><span class="tags"><em>#变形金刚</em><em>#MPG</em></span></div></div></article><article class="card" data-type="新品公布"><span class="idx">13</span><div class="head"><span class="badge t-new">新品公布</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 21:09</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/1918541453/RuJbotQa1" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">孩之宝</span> · <span class="brand">特种部队 G.I.JOE / Sky Hawk and Steel Cobra（Classified 机密系列）</span></a></h3><p class="sum">孩之宝特种部队 G.I. Joe Classified 机密系列 Sky Hawk and Steel Cobra 完整官图更新（18 张）。</p></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/1918541453/RuJbotQa1" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ijrgmxkhbgj21hc1hcqme.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RuJbotQa1" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ijrgmy2sh0j21hc1hctwr.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/1918541453/RuJbotQa1" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 18 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/725a9e8dgy1ijrgmz711tj21hc1hc7t7.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+15</span></a></div><a class="src" href="https://weibo.com/1918541453/RuJbotQa1" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@小白哥乌拉诺斯</span></a><span class="tags"><em>#特种部队</em></span></div></div></article><article class="card" data-type="开订"><span class="idx">14</span><div class="head"><span class="badge t-new">开订</span><span class="rel r-mid">中相关</span><span class="time">2026-12-06 20:59</span></div><div class="body"><div class="main"><h3><a href="https://weibo.com/3937516811/RuJ7hFony" target="_blank" rel="noopener noreferrer" title="打开原博查看原文与原图"><span class="brand">ZZZA</span> · <span class="brand">原创 / 斗战悟空</span></a></h3><p class="sum">原博 @ZZZA模型 公布「斗战悟空」官方指导价 138 元，本月正式发售，下周解锁正式彩图。</p><div class="facts"><i><b>价格</b>138元</i><i><b>发售</b>2026年12月</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://weibo.com/3937516811/RuJ7hFony" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 10 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005MsAZ0gy1ijr4wkra89j34802tckjn.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RuJ7hFony" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 10 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005MsAZ0gy1ijr4wpsjuvj34802tckjn.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"></a><a class="thumb" href="https://weibo.com/3937516811/RuJ7hFony" target="_blank" rel="noopener noreferrer" title="点开原博看大图（共 10 张）"><img src="https://lyt3905.github.io/figure-intel/media/thumb/005MsAZ0gy1ijr4wvw454j34802tcu0z.jpg" alt="" loading="lazy" decoding="async" onerror="this.closest('.thumb').style.display='none'"><span class="more">+7</span></a></div><a class="src" href="https://weibo.com/3937516811/RuJ7hFony" target="_blank" rel="noopener noreferrer">打开原博 ↗<span style="font-weight:400;opacity:.75">@模魂工作室</span></a><span class="tags"><em>#原创</em><em>#国模</em></span></div></div></article></div></section>
+<section class="group"><div class="newhead"><h2>🆕 速卖通新品</h2><span class="nh">21 件新品（3 家店铺）</span><span class="gbar"></span></div><div class="ghint">已忽略 <b>14</b> · 待处理 <b>7</b> ｜ 扫描 <b>1</b> 次（成功 <b>1</b>） · 覆盖店铺 <b>29</b> 家（成功 <b>29</b>）</div><div class="newlist"><article class="card" data-state="ignored"><span class="idx">1</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013774936585.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock Bandai HG Alt Eisen Riese super robot wars: original generations Collectible Figure Boxed Toy Gift Desk Decor</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013774936585</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013774936585.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sceedc5140c0046548e471fa716cc6d70j.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013774936585.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">2</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013762413904.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock Bandai HG New Dororo Robo Anime Figure Collectible Figure Boxed Toy Gift Desk Decor PVC Statue</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013762413904</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013762413904.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S6033436778b44fd49efae7b30ddc5646M.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013762413904.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">3</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013775274416.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock DollyVerse 1/6 KT figure Beach Debut 190mm Anime Figure Collectible Figure Boxed Toy Gift Desk Decor PVC Statue</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013775274416</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013775274416.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S15e0f68b3e794674b6704dd871107dc2g.png_350x350.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013775274416.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">4</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013775332160.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock SnailShell 1/12 RPG-06 Snail&#x27;s Isekai Adventure Adventurer Snail Anime Figure Collectible Figure Boxed Toy Gift</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013775332160</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013775332160.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S0f4b792a6b524994a81d1345c702b6b2P.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013775332160.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">5</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013775300790.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock SnailShell 1/12 RPG-04 Tiger Girl Garu 150mm Anime Figure Collectible Figure Boxed Toy Gift Desk Decor PVC Sta…</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013775300790</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013775300790.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S409e41ebe3e54496825106fca3717c075.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013775300790.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">6</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013762813641.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock Kaiyodo Revoltech Heroes Legend Trails in the Sky SC Estelle Bright 140mm Anime Figure Collectible Figure Boxed</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013762813641</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013762813641.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sfd75ec63a5d0421092408e6f40c0b914s.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013762813641.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">7</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013762885332.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock Alter 1/6 Azur Lane Le Malin Lazy White Rabbit 280mm Anime Figure Collectible Figure Boxed Toy Gift Desk Decor</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013762885332</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013762885332.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S6017d19a86d4428390f7e6448f726aff9.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013762885332.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">8</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013775664728.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock UnionCreative 1/6 THE IDOLM@STER Shiny Colors Amana Osaki Tourmaline Angel 185mm Anime Figure Collectible Figu…</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013775664728</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013775664728.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S861a0a480a3c46d4bbd27218ae5802db3.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013775664728.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">9</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778612095.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock MAGI ARTS 1/7 Wonderful Everyday Discontinuous Existence Mizukami Yuki 260mm Anime Figure Collectible Figure B…</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013778612095</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778612095.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc74fe25f9f0246daab0ab60c6b45e5476.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778612095.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">10</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778834810.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock UnionCreative To Love-Ru Darkness School Uniform Series Riko Yuusaki 280mm Anime Figure Collectible Figure Box…</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013778834810</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778834810.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S4942bbde1ee4482990aac19aa36d1aa7K.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778834810.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">11</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:10</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778894173.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In stock Bandai S.H.MonsterArts Evangelion Unit-01 &quot;G&quot; Awakened Form 150mm Anime Figure Collectible Figure Boxed Toy Gi…</a></h3><div class="facts"><i><b>店铺</b>WD Figure Vault Store</i><i><b>商品ID</b>1005013778894173</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778894173.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa1fb60e538fa44ad91849db046898414Q.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778894173.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">12</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013765267319.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 SS86 Rampage Replacement Foot Accessories Pack ABS Mobile Robot Model Toy Accessories Collection Gift</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013765267319</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013765267319.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S1c2f5bcbdc2a41b69a0a771ed5e3180aJ.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013765267319.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">13</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013765269598.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 Suitable for Bruck Star Edition 9th Bullet Thirteen Day Yuan Sai Tianjiao Accessories Pack Collection …</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013765269598</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013765269598.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sfa1dbfa7023247a88ba841fb19759750p.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013765269598.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">14</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778350334.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 X-Transbots MX-69G Plated Gold Chasing Machine Captain Limited Edition Transform Toy, Mobile Robot Mod…</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013778350334</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778350334.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc45a9de7e492422ea9a6dd902b2204eb4.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778350334.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">15</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778374322.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 Leader Era Shield Abdominal, Hip, Leg Hole Filling Accessories Pack Collection Gift</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013778374322</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778374322.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S8385e2afd5b6424bbc46c1fa48f77373z.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778374322.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">16</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778426914.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 MS-B69 Sonic Scud Small Scale Deformation Model Mobile Robot Model Toy Collection Gift</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013778426914</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778426914.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S45efe78dabdc453cbb74d702d5f6176f7.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778426914.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">17</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013765533310.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 Armor Shell Studio Titan Returns IDW Tyrant Replacement Head Carving Accessories Pack with 4 Replaceme…</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013765533310</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013765533310.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S40155198f4b44ec785ff0522ffffcc0bi.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013765533310.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">18</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:06</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778498813.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">【 In Stock NOW 】 3D Printing Accessories Package MPG20 Tonic Hot Break Upgrade Completed Double Gun Bow Fishing Rod Rep…</a></h3><div class="facts"><i><b>店铺</b>CT Figure Hobby Store</i><i><b>商品ID</b>1005013778498813</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778498813.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Se4da9b06d8e54423bb486224474876ceS.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778498813.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="to_process"><span class="idx">19</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-high">待处理</span><span class="time">09:03</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013765369847.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In Stock Original Transforming Toy IT FT-49X FT-49X Phantom Limited Edition Movable Figure Gift</a></h3><div class="facts"><i><b>店铺</b>Tomeka Tide Office Mall Store</i><i><b>商品ID</b>1005013765369847</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013765369847.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S9485817225124c2aa58673f1817ea3917.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013765369847.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">20</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:03</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013765355906.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In Stock Original KK Studio Black Goku Accessory Pack, Fits Bandai VF and Dimension Workshop Posable Figures, Gift</a></h3><div class="facts"><i><b>店铺</b>Tomeka Tide Office Mall Store</i><i><b>商品ID</b>1005013765355906</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013765355906.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbbbf4222a6794d6eb06d9470291228aeX.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013765355906.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article><article class="card" data-state="ignored"><span class="idx">21</span><div class="head"><span class="badge t-new">速卖通</span><span class="rel r-low">已忽略</span><span class="time">09:03</span></div><div class="body"><div class="main"><h3><a href="https://www.aliexpress.com/item/1005013778374289.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页">In Stock Original Action Toys MINI Super Electric ROBOT Iron Man No. 28 FX No. 17 Phoenix Movable Doll Collection Gift</a></h3><div class="facts"><i><b>店铺</b>Tomeka Tide Office Mall Store</i><i><b>商品ID</b>1005013778374289</i></div></div><div class="side"><div class="thumbs"><a class="thumb" href="https://www.aliexpress.com/item/1005013778374289.html" target="_blank" rel="noopener noreferrer" title="打开速卖通原页"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S70e65444db2b467eb3a7440f0ae6b5a0F.jpg_350x350.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div><a class="src" href="https://www.aliexpress.com/item/1005013778374289.html" target="_blank" rel="noopener noreferrer">打开速卖通 ↗</a></div></div></article></div></section>
+<div class="dayfoot"><span>继续翻看</span><a href="2026-12-06.html">← 2026-12-06 周日</a></div>
 </main>
 <footer>数据源：手办情报（微博关注流）· 速卖通选品（AliExpressMonitor 扫描库）<br>
-本页只做汇总，明细在各自站点；由 build_hub.py 每日自动生成</footer>
+本页只做汇总展示，明细与配图都在各自站点 ·
+<a href="https://lyt3905.github.io/figure-intel/" target="_blank" rel="noopener">figure-intel</a> ·
+<a href="https://lyt3905.github.io/aliexpress-scan-intel/" target="_blank" rel="noopener">aliexpress-scan-intel</a><br>
+由 build_hub.py 每日自动生成</footer>
+<script>
+/* 日期时间线：下拉任选 / 键盘 [ ] 翻页 */
+(function(){
+  var nav = document.querySelector('.daynav');
+  if (!nav) return;
+  var prev = nav.getAttribute('data-prev') || '';
+  var next = nav.getAttribute('data-next') || '';
+  var sel  = document.getElementById('dn-sel');
+  if (sel) sel.addEventListener('change', function(){
+    if (sel.value) location.href = sel.value;
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var a = document.activeElement, tag = a ? a.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === '['){ if (!prev) return; e.preventDefault(); location.href = prev; }
+    if (e.key === ']'){ if (!next) return; e.preventDefault(); location.href = next; }
+  });
+})();
+/* 滚动方向感应：下滚收起顶栏，上滚 / 回到顶部立刻回来 */
+(function(){
+  var top = document.querySelector('header.top');
+  if (!top) return;
+  var lastY = window.pageYOffset || 0, ticking = false;
+  function inTop(){
+    var a = document.activeElement;
+    return !!(a && top.contains(a));
+  }
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.pageYOffset || 0, dy = y - lastY;
+      if (!inTop()){
+        if (dy > 4 && y > 160) top.classList.add('hide');
+        else if (dy < -4 || y <= 160) top.classList.remove('hide');
+      }
+      lastY = y;
+      ticking = false;
+    });
+  }, {passive:true});
+})();
+</script>
 </body>
 </html>
